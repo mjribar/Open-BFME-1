@@ -126,7 +126,14 @@ struct Rva00727E00Device
 	Rva00727E00DeviceVtable *m_vtable;
 };
 
-extern Rva00727E00Device *g_device01340534;
+struct IDirect3DDevice8;
+class Rva00727E00;
+class DX8Wrapper
+{
+protected:
+	static IDirect3DDevice8 *D3DDevice;
+	friend class Rva00727E00;
+};
 
 struct Rva00727E00Record
 {
@@ -180,7 +187,7 @@ void Rva00727E00::update(CameraClass *unused)
 	if (texture->m_texture == 0)
 		return;
 
-	Rva00727E00Device *device = g_device01340534;
+	Rva00727E00Device *device = reinterpret_cast<Rva00727E00Device *>(DX8Wrapper::D3DDevice);
 	if (device != 0 &&
 		device->m_vtable->testCooperativeLevel(device) != 0)
 		return;
