@@ -2,9 +2,9 @@
 
 struct FieldParse;
 
-extern const FieldParse TheBroadcastStealthInheritedFieldParse[];
+extern const FieldParse g_bfmeBaseTableABF[];
 
 void *Rva001141E0Get()
 {
-	return (void *)TheBroadcastStealthInheritedFieldParse;
+	return (void *)g_bfmeBaseTableABF;
 }

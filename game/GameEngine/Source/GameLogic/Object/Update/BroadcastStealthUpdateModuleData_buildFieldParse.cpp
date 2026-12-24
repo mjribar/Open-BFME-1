@@ -22,7 +22,7 @@ public:
 	void add( const FieldParse *table, UnsignedInt offset );
 };
 
-extern const FieldParse TheBroadcastStealthInheritedFieldParse[];	// 0x010898A0
+extern const FieldParse g_bfmeBaseTableABF[];	// 0x010898A0 (UpgradeMuxData FieldParse table, data_rows.csv)
 extern "C" void __identifier("?Rva0002032EBitFlagsParseThunk@@YAXXZ")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
@@ -47,6 +47,6 @@ public:
 // ?buildFieldParse@BroadcastStealthUpdateModuleData@@SAXAAVMultiIniFieldParse@@@Z
 /*static*/ void BroadcastStealthUpdateModuleData::buildFieldParse( MultiIniFieldParse &p )
 {
-	p.add( TheBroadcastStealthInheritedFieldParse, 0x2C );
+	p.add( g_bfmeBaseTableABF, 0x2C );
 	p.add( TheBroadcastStealthOwnFieldParse, 0 );
 }
