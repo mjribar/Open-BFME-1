@@ -66,36 +66,42 @@ public:
 	virtual BfmeSlotSD *findMappedSound(BfmeKeySD *key);
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+template <typename T>
+class StringBase
 {
-private:
+public:
+	bool isNone() const;
+	void set(const StringBase<T> &source);
+
+protected:
 	struct Data
 	{
 		int references;
 		unsigned short length;
 		unsigned short reserved;
-		char text[1];
+		T text[1];
 	};
 
 	Data *m_data;
+};
 
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+class AsciiString : public StringBase<char>
+{
 public:
 	bool isEmpty() const
 	{
 		return !m_data || m_data->length == 0;
 	}
 
-	bool isNone() const;
 	const char *str() const
 	{
 		return m_data ? m_data->text : "";
 	}
 
-	void set(const AsciiString &source);
 	AsciiString &operator=(const AsciiString &source)
 	{
-		set(source);
+		StringBase<char>::set(source);
 		return *this;
 	}
 	~AsciiString();
