@@ -16,29 +16,23 @@
 extern "C" __declspec(dllimport) char *__cdecl strtok(char *string, const char *separators);
 extern "C" unsigned int __cdecl strlen(const char *string);
 
+#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+template <> inline void StringBase<char>::set(const char *s) { set(s, s ? (Int)strlen(s) : 0); }
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 public:
-	void set(const char *string, Int length);
-
-	void set(const char *s)
-	{
-		set(s, s ? (Int)strlen(s) : 0);
-	}
-
 	AsciiString &operator=(const char *s)
 	{
-		set(s, s ? (Int)strlen(s) : 0);
+		StringBase<char>::set(s, s ? (Int)strlen(s) : 0);
 		return *this;
 	}
 
 	const char *str(void) const
 	{
-		return m_data ? (const char *)((unsigned char *)m_data + 8) : "";
+		return m_data ? m_data->data : "";
 	}
-
-	void *m_data;
 };
 
 #include "../../../Include/Common/NameKeyType.h"
