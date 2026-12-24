@@ -3,10 +3,17 @@
 // The 0x64-byte ModuleData base and the derived field offsets are established
 // by the constructor stores and the adjacent matched destructor at 0x00213750.
 
-class W3DModelDrawModuleDataBase
+extern void j_0003c556();
+
+class __declspec(novtable) W3DModelDrawModuleDataBase
 {
 public:
-	W3DModelDrawModuleDataBase();
+	typedef void (W3DModelDrawModuleDataBase::*CtorFn)();
+	__forceinline explicit W3DModelDrawModuleDataBase(int)
+	{
+		union { void (*fn)(); CtorFn method; } baseCtor = { j_0003c556 };
+		(this->*baseCtor.method)();
+	}
 	virtual ~W3DModelDrawModuleDataBase();
 
 private:
@@ -31,6 +38,7 @@ private:
 };
 
 W3DModelDrawModuleData::W3DModelDrawModuleData()
+	: W3DModelDrawModuleDataBase(0)
 {
 	m_64 = 0;
 	m_68 = 0;
