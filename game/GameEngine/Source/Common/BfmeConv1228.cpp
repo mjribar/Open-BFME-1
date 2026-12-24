@@ -8,9 +8,25 @@ struct BfmeW1228
 	int m_bfme04;
 };
 
-extern BfmeW1228 g_bfmeWords1228[];
-extern signed char g_bfmeLookup1228[];
-extern unsigned char g_bfmeLens1228[];
+BfmeW1228 g_bfmeWords1228[6] =
+{
+	{ "align", 1 },
+	{ "height", 2 },
+	{ "scaleMode", 4 },
+	{ "width", 3 },
+	{ "addListener", 100 },
+	{ "removeListener", 101 },
+};
+
+unsigned char g_bfmeLens1228[6] =
+{
+	5, 6, 9, 5, 11, 14,
+};
+
+signed char g_bfmeLookup1228[15] =
+{
+	-1, -1, -1, -1, -1, 0, 1, -1, -1, 2, 3, 4, -1, -1, 5,
+};
 
 extern "C" int bfmeHash1228(const char *str, unsigned int len)
 {
