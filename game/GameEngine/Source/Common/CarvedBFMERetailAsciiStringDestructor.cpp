@@ -7,9 +7,16 @@
 class BFMERetailAsciiString : public AsciiString
 {
 public:
-	~BFMERetailAsciiString();
+	inline __declspec(noinline) ~BFMERetailAsciiString();
 };
 
-BFMERetailAsciiString::~BFMERetailAsciiString()
+inline __declspec(noinline) BFMERetailAsciiString::~BFMERetailAsciiString()
 {
 }
+
+static void anchorBFMERetailAsciiStringDtor(BFMERetailAsciiString *p)
+{
+	p->~BFMERetailAsciiString();
+}
+static void (*volatile s_anchorBFMERetailAsciiStringDtor)(BFMERetailAsciiString *) =
+	&anchorBFMERetailAsciiStringDtor;
