@@ -15,7 +15,7 @@ public:
 	GameWindow *m_00;
 };
 
-Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
+inline __declspec(noinline) Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
 {
 	if( !m_00 )
 		return -1;
@@ -27,3 +27,6 @@ Int Rva004B5AA0::m( const Image *image, Int height, Int width, Color color )
 
 	return GadgetListBoxAddEntryImage( listbox, image, -1, 0, width, height, TRUE, color );
 }
+
+typedef Int (Rva004B5AA0::*Rva004B5AA0MethodPtr)( const Image *, Int, Int, Color );
+static volatile Rva004B5AA0MethodPtr s_rva004B5AA0Anchor = &Rva004B5AA0::m;
