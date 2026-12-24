@@ -25,7 +25,7 @@ public:
 	void *m_bfmeSecondFW;
 };
 
-void __cdecl bfmeHelperFW(BfmeXferFW *xfer, BfmeSubFW *sub);
+extern void j_00008be3();
 
 class BfmeThingFW
 {
@@ -41,7 +41,7 @@ void BfmeThingFW::bfmeXferFW(BfmeXferFW *xfer)
 	xfer->bfmeBeginFW("CRCParameterCheck");
 
 	BfmeSubFW *sub = &m_bfmeSubFW;
-	bfmeHelperFW(xfer, sub);
+	((void (__cdecl *)(BfmeXferFW *, BfmeSubFW *))j_00008be3)(xfer, sub);
 	xfer->bfmeEndFW();
 	sub->bfmeApplyFW(sub->m_bfmeFirstFW, sub->m_bfmeSecondFW);
 }
