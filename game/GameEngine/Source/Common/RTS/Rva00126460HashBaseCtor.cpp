@@ -1,10 +1,17 @@
 // Retail RVA 0x00126460 constructs a three-field STLport base object.
 // The allocator proxy callee identifies the Relationship node family.
 
+extern void j_0000c4dc();
+
 class Rva00124F60AllocatorProxy
 {
 public:
-	Rva00124F60AllocatorProxy(const void *allocator, unsigned int value);
+	typedef void (Rva00124F60AllocatorProxy::*CtorFn)(const void *, unsigned int);
+	__forceinline void init(const void *allocator, unsigned int value)
+	{
+		union { void (*fn)(); CtorFn method; } ctor = { j_0000c4dc };
+		(this->*ctor.method)(allocator, value);
+	}
 
 	void *m_value;
 };
@@ -21,6 +28,7 @@ private:
 };
 
 Rva00126460::Rva00126460(const void *allocator)
-	: m_start(0), m_finish(0), m_storage(allocator, 0)
+	: m_start(0), m_finish(0)
 {
+	m_storage.init(allocator, 0);
 }
