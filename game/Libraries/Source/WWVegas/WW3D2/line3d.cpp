@@ -50,7 +50,12 @@
  *   Line3DClass::Render -- render the 3d line                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
+#include "always.h"
+#pragma push_macro("W3DMPO_GLUE")
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "line3d.h"
+#pragma pop_macro("W3DMPO_GLUE")
 #include "vertmaterial.h"
 #include "shader.h"
 #include "wwdebug.h"

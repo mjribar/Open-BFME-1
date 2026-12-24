@@ -4,12 +4,12 @@
 class Line3DClass
 {
 public:
+	struct VtableAnchorTag {};
+	Line3DClass(VtableAnchorTag *) {}
 	virtual ~Line3DClass();
 };
 
-__declspec(noinline) Line3DClass::~Line3DClass() {}
-
-void Force_Line3D_Deleting_Destructor(Line3DClass *line)
+void Force_Line3D_Deleting_Destructor()
 {
-	delete line;
+	Line3DClass value((Line3DClass::VtableAnchorTag *)0);
 }
