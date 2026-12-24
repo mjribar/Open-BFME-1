@@ -52,27 +52,22 @@ public:
 };
 
 class Q1Forwardee0000871A { public: void handle(int node); };
-extern "C" int _bfmeVftVE[];
-class BfmeParserRegistrationVE
-{
-public:
-    ~BfmeParserRegistrationVE()
-    {
-        m_vftable = _bfmeVftVE;
-        ((Q1Forwardee0000871A *)m_table)->handle((int)m_parser);
-    }
-protected:
-    void *m_vftable;
-    DataChunkInput *m_table;
-    void *m_parser;
-};
-class Rva00352810ParserRegistration : public BfmeParserRegistrationVE
+extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
+class Rva00352810ParserRegistration
 {
 public:
     Rva00352810ParserRegistration(void *dataContext, void *localList,
         DataChunkInput *table, AsciiString *labelOverride);
+    ~Rva00352810ParserRegistration()
+    {
+        m_vftable = __identifier("??_7BfmeParserBindingBaseVE@@6B@");
+        ((Q1Forwardee0000871A *)m_table)->handle((int)m_parser);
+    }
     bool parse(DataChunkInput &, const AsciiString &);
 private:
+    void *m_vftable;
+    DataChunkInput *m_table;
+    void *m_parser;
     void *m_0c;
     void *m_10;
 };
@@ -85,10 +80,18 @@ public:
 
 class BuildListInfo;
 
+extern void j_0002df65();
+extern void j_00027b01();
+
 class Rva0019BE80TeamRec
 {
 public:
-	void clear();
+	__forceinline void clear()
+	{
+		typedef void (Rva0019BE80TeamRec::*Fn)();
+		union { void (*fn)(); Fn method; } u = { j_0002df65 };
+		(this->*u.method)();
+	}
 	int append(const Dict *dict);
 
 private:
@@ -100,7 +103,12 @@ private:
 class BfmeItemCMC
 {
 public:
-	void bfmeInitCMC(void *dict);
+	__forceinline void bfmeInitCMC(void *dict)
+	{
+		typedef void (BfmeItemCMC::*Fn)(void *);
+		union { void (*fn)(); Fn method; } u = { j_00027b01 };
+		(this->*u.method)(dict);
+	}
 
 	BuildListInfo *m_buildList;		// +0x00
 private:
