@@ -25,13 +25,14 @@ class AsciiString;
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 
+template <> int StringBase<unsigned short>::compare( const StringBase<unsigned short> &other ) const throw();
+
 class UnicodeString : public StringBase<unsigned short>
 {
 public:
 	UnicodeString() : StringBase<unsigned short>() {}
 	UnicodeString( const UnicodeString &other ) : StringBase<unsigned short>( other ) {}
 	~UnicodeString() {}
-	int compare( const UnicodeString &other ) const throw();
 };
 
 class GameSlot
