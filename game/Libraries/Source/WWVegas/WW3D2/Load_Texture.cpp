@@ -60,7 +60,9 @@ public:
     bool field13C;
     bool supportTextureFormat(WW3DFormat);
 };
-extern W3DRadarFormatCaps *TheW3DRadarFormatCaps;
+extern "C" W3DRadarFormatCaps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define TheW3DRadarFormatCaps __identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A")
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char *, const char *);
 // Actual protected data owner; same header-free reference route as IsWindowed.
 extern "C" bool __identifier("?IsInitted@DX8Wrapper@@1_NA");
 
@@ -82,7 +84,7 @@ BFMEWaterTrackTextureHandle Load_Texture(ChunkLoadClass &cload)
         }
         cload.Close_Chunk();
         char *extension = strrchr(name,'.');
-        if (extension && !_stricmp(extension,".tga")) {
+        if (extension && !_strcmpi(extension,".tga")) {
             char alternative[256];
             strcpy(alternative,name);
             strcpy(alternative+(extension-name),".dds");
