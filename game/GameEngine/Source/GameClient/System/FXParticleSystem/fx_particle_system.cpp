@@ -210,6 +210,9 @@ template<> CategoryModuleTemplateBase<0>::~CategoryModuleTemplateBase();
 // CategoryModuleTemplateBase00DestructorThunk.cpp.
 template<> CategoryModuleTemplateBase<1>::~CategoryModuleTemplateBase();
 
+// The verified CategoryModuleTemplate<0> destructor is owned by CategoryModuleTemplate0ADestructorThunk.cpp.
+template<> CategoryModuleTemplate<0>::~CategoryModuleTemplate();
+
 template class CategoryModuleInfo<0>;
 template class CategoryModuleInfo<1>;
 template class CategoryModuleInfo<2>;
