@@ -201,7 +201,13 @@ public:
 	virtual void slot14C(void);
 	virtual void slot150(void);
 	virtual Bool slot154(void);
-	void rva1f8f2(void);
+	__forceinline void callRva1f8f2(void)
+	{
+		extern void j_0001f8f2();
+		typedef void (InGameUI::*Fn)(void);
+		union { void (*fn)(); Fn method; } u = { j_0001f8f2 };
+		(this->*u.method)();
+	}
 };
 extern InGameUI *TheInGameUI;
 
@@ -292,8 +298,20 @@ struct Rva00367E30Logic
 class GameLogic;
 extern GameLogic *TheGameLogic;
 
+extern "C" void __identifier("?bfmeAccepts@Gen_000652A0@@QBEHXZ")();
+extern "C" void __identifier("?test@Rva003968A0@@QAEHXZ")();
+
 class BfmeGameLogicPause { public: Bool isGamePaused(void); };
-class GameLogic { public: Bool rva000652A0(void) const; };
+class GameLogic
+{
+public:
+	__forceinline Bool callRva000652A0(void) const
+	{
+		typedef Bool (GameLogic::*Fn)(void) const;
+		union { void (*fn)(); Fn method; } u = { __identifier("?bfmeAccepts@Gen_000652A0@@QBEHXZ") };
+		return (this->*u.method)();
+	}
+};
 
 class ScriptEngine
 {
@@ -306,7 +324,16 @@ public:
 class Rva00336EF0ByteField { public: UnsignedByte get(void) const; };
 extern ScriptEngine *TheScriptEngine;
 
-class Rva003968A0 { public: Bool test(void); };
+class Rva003968A0
+{
+public:
+	__forceinline Bool callTest(void)
+	{
+		typedef Bool (Rva003968A0::*Fn)(void);
+		union { void (*fn)(); Fn method; } u = { __identifier("?test@Rva003968A0@@QAEHXZ") };
+		return (this->*u.method)();
+	}
+};
 class Glo012F1028Type;
 // Retail 0x012F1028: use the existing data owner; retain the local pointee view.
 extern class LivingWorldLogic *TheLivingWorldLogic;
@@ -317,7 +344,8 @@ public:
 	char m_pad000[0x868];
 	Int m_868;
 };
-extern BfmeGlobPB *g_bfmeGlobPB;
+extern "C" BfmeGlobPB *__identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A");
+#define g_bfmeGlobPB __identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A")
 
 class W3DShroud { public: void render(CameraClass *camera); };
 class Rva00727E00 { public: void update(CameraClass *camera); };
@@ -601,7 +629,7 @@ Bool W3DDisplay::rva006EB500(UnsignedInt now)
 			TheInGameUI->slot01C();
 			TheWindowManager->m_renderLock = -1;
 		}
-		TheInGameUI->rva1f8f2();
+		TheInGameUI->callRva1f8f2();
 		if (TheMouse)
 			((Rva005A63D0Mouse *)TheMouse)->slot01C();
 
@@ -624,7 +652,7 @@ Bool W3DDisplay::rva006EB500(UnsignedInt now)
 			TheInGameUI->slot130();
 		if (!TheInGameUI->slot154())
 		{
-			if (((Rva003968A0 *)reinterpret_cast<Glo012F1028Type *>(TheLivingWorldLogic))->test() || TheGameLogic->rva000652A0())
+			if (((Rva003968A0 *)reinterpret_cast<Glo012F1028Type *>(TheLivingWorldLogic))->callTest() || TheGameLogic->callRva000652A0())
 			{
 				if (m_13c)
 				{
