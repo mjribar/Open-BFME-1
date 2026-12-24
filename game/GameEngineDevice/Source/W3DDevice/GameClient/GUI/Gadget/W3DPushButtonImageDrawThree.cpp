@@ -192,12 +192,30 @@ public:
 	// Direct helper bodies at the retail call sites, not vtable slots.
 	void drawImage(const Image *image, Real startX, Real startY,
 		Real endX, Real endY, Color color, Int mode);
-	void drawRectClock(Real startX, Real startY, Real width, Real height,
-		Real percent, Color color);
-	void drawRemainingRectClock(Real startX, Real startY, Real width,
-		Real height, Real percent, Color color);
-	void drawOpenRect(Real startX, Real startY, Real width, Real height,
-		Real lineWidth, Color color);
+	__forceinline void drawRectClock(Real startX, Real startY, Real width, Real height,
+		Real percent, Color color)
+	{
+		extern void j_00048e87();
+		typedef void (Display::*Fn)(Real, Real, Real, Real, Real, Color);
+		union { void (*fn)(); Fn method; } u = { j_00048e87 };
+		(this->*u.method)(startX, startY, width, height, percent, color);
+	}
+	__forceinline void drawRemainingRectClock(Real startX, Real startY, Real width,
+		Real height, Real percent, Color color)
+	{
+		extern void j_0000467e();
+		typedef void (Display::*Fn)(Real, Real, Real, Real, Real, Color);
+		union { void (*fn)(); Fn method; } u = { j_0000467e };
+		(this->*u.method)(startX, startY, width, height, percent, color);
+	}
+	__forceinline void drawOpenRect(Real startX, Real startY, Real width, Real height,
+		Real lineWidth, Color color)
+	{
+		extern void j_0002965e();
+		typedef void (Display::*Fn)(Real, Real, Real, Real, Real, Color);
+		union { void (*fn)(); Fn method; } u = { j_0002965e };
+		(this->*u.method)(startX, startY, width, height, lineWidth, color);
+	}
 };
 
 extern GameWindowManager *TheWindowManager;
