@@ -1,5 +1,5 @@
 // ?update@AttributeModifierPoolUpdate@@UAE?AW4UpdateSleepTime@@XZ
-// cl: /O2 /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /D_STLP_NO_EXCEPTIONS /Igame /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // AttributeModifierPoolUpdate::update, retail RVA 0x0036A140 (vtable 010E9208 slot 0, the
 // secondary update interface at this+8). Expires pool entries, queues delayed upgrades and
@@ -27,6 +27,15 @@ struct AttributeModifierEntry {
 struct ModifierKey0036A140 {
     int value;
 };
+namespace _STL {
+template <> struct __type_traits<ModifierKey0036A140> {
+    typedef __true_type has_trivial_default_constructor;
+    typedef __true_type has_trivial_copy_constructor;
+    typedef __true_type has_trivial_assignment_operator;
+    typedef __true_type has_trivial_destructor;
+    typedef __true_type is_POD_type;
+};
+}
 struct DefinitionFlags36A140 {
     unsigned m_bits;
     int getSingleBit()const {
