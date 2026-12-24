@@ -57,7 +57,7 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
-class UnicodeString : private StringBase<unsigned short>
+class UnicodeString : public StringBase<unsigned short>
 {
 public:
 	UnicodeString() {}
@@ -81,11 +81,6 @@ public:
 		StringBase<unsigned short>::set( text, length );
 	}
 
-	void trim()
-	{
-		StringBase<unsigned short>::trim();
-	}
-
 	Bool isEmpty() const
 	{
 		return !m_data || m_data->length == 0;
@@ -99,16 +94,11 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString : private StringBase<char>
+class AsciiString : public StringBase<char>
 {
 public:
 	AsciiString() {}
 	~AsciiString() {}
-
-	void set( const AsciiString &other )
-	{
-		StringBase<char>::set( other );
-	}
 
 	const char *str() const
 	{
