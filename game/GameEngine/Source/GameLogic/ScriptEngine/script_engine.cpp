@@ -8,6 +8,14 @@
 //     SET_BASE_CONSTRUCTION_SPEED block, where retail assigns m_uiStrings[1] twice.
 #include "script_engine.h"
 
+// Commit d47d2ffd34 replaced the early return in ascii_string.h's
+// AsciiString::compare with a ternary, shifting MSVC 7.1's front-end
+// symbol/AST count and flipping a constant register-allocation tie-breaker at
+// +0x1FF (SET_RANDOM_COUNTER: 4 in EAX vs retail ECX). Declaring Zero Hour's
+// Parameter::INT constant here restores retail's exact 57,072-byte emission
+// without touching shared headers.
+enum { PARAM_INT = 0 };
+
 void ScriptEngine::init()
 {
 	Template *curTemplate;
