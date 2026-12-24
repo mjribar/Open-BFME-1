@@ -1008,10 +1008,11 @@ TeamPrototype::TeamPrototype( TeamFactory *tf,
 // ??1TeamPrototype@@MAE@XZ: retail body 0x000F6E40 lives in game/GameEngine/Source/Common/RTS/TeamPrototypeDestructor.cpp; the Zero Hour body here was a second strong definition.
 
 // ------------------------------------------------------------------------
-// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ present-unmatched
+// ?getControllingPlayer@TeamPrototype@@QBEPAVPlayer@@XZ
 Player *TeamPrototype::getControllingPlayer() const
 {
-	return m_owningPlayer;
+	return *reinterpret_cast<Player *const *>(
+		reinterpret_cast<const unsigned char *>(this) + 0x08);
 }
 
 // ------------------------------------------------------------------------
