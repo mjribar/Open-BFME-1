@@ -1809,25 +1809,8 @@ void Parameter::qualify(const AsciiString& qualifier,
 *	Input: DataChunkInput 
 *		
 */
-void Parameter::WriteParameter(DataChunkOutput &chunkWriter)
-{
-
-	/**********Parameter  DATA ***********************/
-	chunkWriter.writeInt(m_paramType);
-	if (m_paramType == KIND_OF_PARAM) {
-		// To get the proper kindof string stored.
-		m_string = KindOfMaskType::getNameFromSingleBit(m_int);
-	}
-	if (m_paramType == COORD3D) {
-		chunkWriter.writeReal(m_coord.x);
-		chunkWriter.writeReal(m_coord.y);
-		chunkWriter.writeReal(m_coord.z);
-	} else {
-		chunkWriter.writeInt(m_int);
-		chunkWriter.writeReal(m_real);
-		chunkWriter.writeAsciiString(m_string);
-	}
-}
+// Parameter::WriteParameter is defined once, byte-verified, in
+// Parameter_WriteParameter_Thunk.cpp (retail 0x00351320, 167 B).
 
 /**
 * Parameter::ReadParameter - read a parameter.
