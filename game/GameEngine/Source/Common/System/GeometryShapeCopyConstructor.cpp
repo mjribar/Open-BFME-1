@@ -32,7 +32,7 @@ struct GeometryShape
 };
 
 // ??0GeometryShape@@QAE@ABU0@@Z
-GeometryShape::GeometryShape(const GeometryShape &other)
+inline __declspec(noinline) GeometryShape::GeometryShape(const GeometryShape &other)
 	: m_type(other.m_type),
 	  m_height(other.m_height),
 	  m_majorRadius(other.m_majorRadius),
@@ -45,3 +45,11 @@ GeometryShape::GeometryShape(const GeometryShape &other)
 	  m_unmodelled21()
 {
 }
+
+inline void *__cdecl operator new(unsigned int, void *p) { return p; }
+// ?forceGeometryShapeCopyCtor@@YAXPAUGeometryShape@@ABU1@@Z absent-from-retail
+static void forceGeometryShapeCopyCtor(GeometryShape *dst, const GeometryShape &src)
+{
+	new (dst) GeometryShape(src);
+}
+static void (*volatile s_geometryShapeCopyCtorAnchor)(GeometryShape *, const GeometryShape &) = &forceGeometryShapeCopyCtor;
