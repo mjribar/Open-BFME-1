@@ -43,10 +43,11 @@ template <class T> class StringBase
 	friend class UnicodeString;
 public:
 	void set(const StringBase<T> &other);
+	void toLower(void);					// retail 0x00887DA0
 private:
 	void releaseBuffer();
 };
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 public:
 	AsciiString(void) : m_data(0) {}
@@ -55,26 +56,20 @@ public:
 
 	AsciiString &operator=(const AsciiString &that) { ((StringBase<char> *)this)->set(*(const StringBase<char> *)&that); return *this; }		// retail 0x00887C90
 
-	void toLower(void);					// retail 0x00887DA0
-
-	Int getLength(void) const { return m_data ? m_data->m_len : 0; }
 	const char *str(void) const { return m_data ? (const char *)(m_data + 1) : ""; }
 
 	Bool isEmpty(void) const { return m_data == 0 || m_data->m_len == 0; }
 
 	Int compare(const AsciiString &other) const
 	{
-		Int lenOther = other.getLength();
+		Int lenOther = other.m_data ? other.m_data->m_len : 0;
 		const char *pOther = other.str();
-		Int lenThis = getLength();
+		Int lenThis = m_data ? m_data->m_len : 0;
 		const char *pThis = str();
 		Int shorter = lenThis < lenOther ? lenThis : lenOther;
 
 		Int diff = memcmp(pThis, pOther, shorter);
-		if (diff != 0)
-			return diff;
-
-		return lenThis - lenOther;
+		return diff != 0 ? diff : lenThis - lenOther;
 	}
 
 private:
