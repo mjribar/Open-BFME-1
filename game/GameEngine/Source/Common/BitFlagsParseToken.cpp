@@ -96,7 +96,7 @@ enum { BFME_INI_INVALID_NAME_LIST = 2 };
 
 #define BFME_INI_MIX_MESSAGE "you may not mix normal and +- ops in bitstring lists"
 
-#define BFME_BITFLAGS_NAMES static const char *const s_bitNameList[];
+#define BFME_BITFLAGS_NAMES public: static const char *const s_bitNameList[10]; private:
 
 #define BFME_BITFLAGS_PARSE_TOKEN( NAME, NUMBITS, NAMES, DECL )                                  \
 class NAME                                                                          \
@@ -149,10 +149,29 @@ Bool NAME::parseToken( const char *token, Bool *foundNormal, Bool *foundAddOrSub
 	return true;                                                                    \
 }
 
+extern const char *TheBfmeWeaponSetFlagNames[];
+extern int g_bfmeTableDJa[];
+extern const char *TheKindOfBitNames[];
+
 BFME_BITFLAGS_PARSE_TOKEN( Rva00141320BitFlagsParser, 11, BitFlags<11>::getBitNames(), )
-BFME_BITFLAGS_PARSE_TOKEN( Rva001EB180BitFlagsParser, 29, s_bitNameList, BFME_BITFLAGS_NAMES )
-BFME_BITFLAGS_PARSE_TOKEN( Rva0029C7B0BitFlagsParser, 11, s_bitNameList, BFME_BITFLAGS_NAMES )
+BFME_BITFLAGS_PARSE_TOKEN( Rva001EB180BitFlagsParser, 29, TheBfmeWeaponSetFlagNames, )
+BFME_BITFLAGS_PARSE_TOKEN( Rva0029C7B0BitFlagsParser, 11, (const char *const *)g_bfmeTableDJa, )
 BFME_BITFLAGS_PARSE_TOKEN( Rva00368EA0BitFlagsParser, 7, g_bfmeNames012A68B0, )
 BFME_BITFLAGS_PARSE_TOKEN( Rva0061C870BitFlagsParser, 9, s_bitNameList, BFME_BITFLAGS_NAMES )
 BFME_BITFLAGS_PARSE_TOKEN( Rva00204770BitFlagsParser, 86, BitFlags<86>::getBitNames(), )
-BFME_BITFLAGS_PARSE_TOKEN( Rva00128510BitFlagsParser, 181, s_bitNameList, BFME_BITFLAGS_NAMES )
+BFME_BITFLAGS_PARSE_TOKEN( Rva00128510BitFlagsParser, 181, TheKindOfBitNames, )
+
+// Retail .data 0x012B90E0 (40 B): 9 subtitle/campaign flag names + null terminator.
+const char *const Rva0061C870BitFlagsParser::s_bitNameList[10] =
+{
+	"ZOOMED_IN",
+	"ZOOMED_OUT",
+	"ZOOMING_IN",
+	"VISIBLE",
+	"ONCE",
+	"NO_KILL",
+	"FADE_IN",
+	"GOOD_CAMPAIGN",
+	"EVIL_CAMPAIGN",
+	0
+};
