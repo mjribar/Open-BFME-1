@@ -49,10 +49,21 @@ static __forceinline void bfmeSetSubsystemName(T *subsystem, AsciiString name)
 	subsystem->m_name = name;
 }
 
+extern "C" void __identifier("?m@Gen_009f2650@@QAEXXZ")();
+extern "C" void __identifier("?m@Gen_008f7390@@QAEXXZ")();
+extern "C" void __identifier("?m@Gen_008f7370@@QAEXXZ")();
+extern "C" void __identifier("?m@Gen_009a2570@@QAEXXZ")();
+extern "C" void __identifier("?m@Gen_00880e20@@QAEXXZ")();
+
 class PartitionManager : public SubsystemInterface
 {
 public:
-	void rva009F2650(Int value);                                          // 0x009F2650
+	__forceinline void callRva009F2650(Int value)
+	{
+		typedef void (PartitionManager::*Fn)(Int);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_009f2650@@QAEXXZ") };
+		(this->*u.method)(value);
+	}
 
 protected:
 	int m_impl[2];
@@ -69,8 +80,18 @@ public:
 class ShroudManager : public SubsystemInterface
 {
 public:
-	void rva008F7390(const Region3D *extent, Real cellSize);              // 0x008F7390
-	void rva008F7370(Int duration);                                       // 0x008F7370
+	__forceinline void callRva008F7390(const Region3D *extent, Real cellSize)
+	{
+		typedef void (ShroudManager::*Fn)(const Region3D *, Real);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_008f7390@@QAEXXZ") };
+		(this->*u.method)(extent, cellSize);
+	}
+	__forceinline void callRva008F7370(Int duration)
+	{
+		typedef void (ShroudManager::*Fn)(Int);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_008f7370@@QAEXXZ") };
+		(this->*u.method)(duration);
+	}
 
 protected:
 	int m_impl[2];
@@ -88,7 +109,12 @@ class CollisionManager : public SubsystemInterface
 public:
 	CollisionManager(void);                                               // 0x009A25B0
 	virtual void init(void);
-	void rva009A2570(void);                                               // 0x009A2570
+	__forceinline void callRva009A2570(void)
+	{
+		typedef void (CollisionManager::*Fn)(void);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_009a2570@@QAEXXZ") };
+		(this->*u.method)();
+	}
 
 protected:
 	int m_impl[2];
@@ -97,7 +123,12 @@ protected:
 class BfmeTaintManager
 {
 public:
-	void rva00880E20(const Region3D *extent, Real cellSize);              // 0x00880E20
+	__forceinline void callRva00880E20(const Region3D *extent, Real cellSize)
+	{
+		typedef void (BfmeTaintManager::*Fn)(const Region3D *, Real);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_00880e20@@QAEXXZ") };
+		(this->*u.method)(extent, cellSize);
+	}
 };
 
 class Snapshot
@@ -249,14 +280,26 @@ void GameLogic::init(void)
 	TheCollisionManager = new CollisionManager;
 	TheCollisionManager->init();
 	bfmeSetSubsystemName(TheCollisionManager, "TheCollisionManager");
-	TheCollisionManager->rva009A2570();
+	TheCollisionManager->callRva009A2570();
 
 	Region3D extent;
 	extent.zero();
-	TheShroudManager->rva008F7390(&extent, TheWritableGlobalData->m_partitionCellSize);
-	TheShroudManager->rva008F7370(TheWritableGlobalData->m_unlookPersistDuration);
-	ThePartitionManager->rva009F2650(7);
-	(*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))->rva00880E20(&extent, TheWritableGlobalData->m_partitionCellSize);
+	{
+		typedef void (ShroudManager::*Fn)(const Region3D *, Real);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_008f7390@@QAEXXZ") };
+		(TheShroudManager->*u.method)(&extent, TheWritableGlobalData->m_partitionCellSize);
+	}
+	{
+		typedef void (ShroudManager::*Fn)(Int);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_008f7370@@QAEXXZ") };
+		(TheShroudManager->*u.method)(TheWritableGlobalData->m_unlookPersistDuration);
+	}
+	ThePartitionManager->callRva009F2650(7);
+	{
+		typedef void (BfmeTaintManager::*Fn)(const Region3D *, Real);
+		union { void (*fn)(); Fn method; } u = { __identifier("?m@Gen_00880e20@@QAEXXZ") };
+		((*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))->*u.method)(&extent, TheWritableGlobalData->m_partitionCellSize);
+	}
 
 	TheGhostObjectManager = createGhostObjectManager();
 
