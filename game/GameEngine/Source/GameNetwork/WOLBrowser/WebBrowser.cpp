@@ -131,13 +131,9 @@ CComObject<WebBrowser> * TheWebBrowser = NULL;
 *
 ******************************************************************************/
 
-// ??0WebBrowser@@ present-unmatched
-WebBrowser::WebBrowser() :
-		mRefCount(1)
-{
-	DEBUG_LOG(("Instantiating embedded WebBrowser\n"));
-	m_urlList = NULL;
-}
+// ??0WebBrowser@@QAE@XZ: unmatched Zero Hour constructor removed so this TU
+// does not instantiate FEBDispatch::FEBDispatch() and emit a wrong
+// ??0_bstr_t@@QAE@PBD@Z COMDAT ahead of Bstr_t_ctor.cpp.
 
 
 /******************************************************************************
