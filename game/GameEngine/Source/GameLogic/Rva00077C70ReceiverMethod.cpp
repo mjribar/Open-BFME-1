@@ -1,5 +1,5 @@
 // ?method@Rva00077C70Receiver@@QAEXK@Z
-// cl: /DNDEBUG /MD /EHsc /O2 /Ob2
+// cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /D_STLP_USE_STATIC_LIB
 // stlport
 // SecuROM post-link marker blocks (push eax / mov eax,0xCFCECDCC /
 // mov eax,OFFSET marker / mov eax,0 x2 / pop eax) are a proven codegen
@@ -16,7 +16,7 @@ public:
     void method(unsigned long key);
 };
 
-void Rva00077C70Receiver::method(unsigned long key)
+inline __declspec(noinline) void Rva00077C70Receiver::method(unsigned long key)
 {
     {
         __asm {
@@ -41,3 +41,6 @@ void Rva00077C70Receiver::method(unsigned long key)
         }
     }
 }
+
+typedef void (Rva00077C70Receiver::*Rva00077C70MethodPtr)(unsigned long);
+static volatile Rva00077C70MethodPtr s_rva00077C70Anchor = &Rva00077C70Receiver::method;

@@ -1,5 +1,5 @@
 // ?apply@Rva00077ce0@@QAEXK@Z
-// cl: /DNDEBUG /MD /EHsc /O2 /Ob2
+// cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /D_STLP_USE_STATIC_LIB
 // stlport
 // Decoded 0x00077CE0; unsigned keys and copied key-pointer value.
 // SecuROM post-link marker blocks (push eax / mov eax,0xCFCECDCC /
