@@ -84,25 +84,9 @@ void KindOfMaskType::parseFromINI(INI *ini, void *instance, void *store, const v
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/AI/OpenContainModuleDataCtorThunk.cpp
-// ??0OpenContainModuleData@@ present-unmatched
-OpenContainModuleData::OpenContainModuleData( void )
-{
-
-	m_containMax = CONTAIN_MAX_UNKNOWN;  // means we don't care, infinite, unassigned, whatever
-	m_passengersAllowedToFire = FALSE;
-	m_passengersInTurret = FALSE;
-	m_numberOfExitPaths = 1;
-	m_damagePercentageToUnits = 0;
-	m_isBurnedDeathToUnits = TRUE;
-	m_doorOpenTime = 1;
-	m_allowInsideKindOf.clear(); m_allowInsideKindOf.flip();		// everything is allowed
-	m_forbidInsideKindOf.clear();	// nothing is forbidden
-	m_weaponBonusPassedToPassengers = FALSE;
- 	m_allowAlliesInside = TRUE;
- 	m_allowEnemiesInside = TRUE;
- 	m_allowNeutralInside = TRUE;
-}  // end OpenContainModuleData
+// OpenContainModuleData::OpenContainModuleData is defined once, byte-verified,
+// in game/GameEngine/Source/GameLogic/Object/Contain/OpenContainModuleDataCtorThunk.cpp
+// (retail 0x00227200, 398 B).
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
