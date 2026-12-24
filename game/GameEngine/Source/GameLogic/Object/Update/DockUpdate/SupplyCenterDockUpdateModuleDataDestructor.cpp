@@ -21,6 +21,8 @@ private:
 class SupplyCenterDockUpdateModuleData : public DockUpdateModuleData
 {
 public:
+	struct VtableAnchorTag {};
+	SupplyCenterDockUpdateModuleData(VtableAnchorTag *) {}
 	virtual ~SupplyCenterDockUpdateModuleData();
 
 private:
@@ -37,5 +39,5 @@ SupplyCenterDockUpdateModuleData::~SupplyCenterDockUpdateModuleData()
 // vftable, and with it the scalar deleting destructor, in this TU.
 void forceSupplyCenterDockUpdateModuleDataDeletingDestructor()
 {
-	SupplyCenterDockUpdateModuleData value;
+	SupplyCenterDockUpdateModuleData value((SupplyCenterDockUpdateModuleData::VtableAnchorTag *)0);
 }
