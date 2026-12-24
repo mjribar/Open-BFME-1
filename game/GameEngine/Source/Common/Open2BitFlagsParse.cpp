@@ -17,23 +17,25 @@
 extern "C" unsigned int __cdecl strlen( const char *text );
 #pragma intrinsic(strlen)
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+template <typename T>
+class StringBase
 {
 public:
-	void clear();
-	void concat( const char *text, Int length );
-	void concat( const char *text )
+	void clear() { releaseBuffer(); }
+	void concat( const T *text, Int length );
+	void concat( const T *text )
 	{
 		concat( text, text ? strlen( text ) : 0 );
 	}
 
-	Bool isNotEmpty() const
+	__forceinline Bool hasCharacters() const
 	{
 		return m_data != 0 && m_data->length != 0;
 	}
 
 private:
+	void releaseBuffer();
+
 	struct Data
 	{
 		Int referenceCount;
@@ -42,6 +44,11 @@ private:
 	};
 
 	Data *m_data;
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+class AsciiString : public StringBase<char>
+{
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
@@ -82,7 +89,7 @@ void Open2Flags1292C0::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
@@ -123,7 +130,7 @@ void Open2Flags142D20::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
@@ -164,7 +171,7 @@ void Open2Flags204A80::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
@@ -205,7 +212,7 @@ void Open2Flags29CE10::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
@@ -246,7 +253,7 @@ void Open2Flags369790::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
@@ -287,7 +294,7 @@ void Open2Flags61CC40::parse( INI *ini, AsciiString *description )
 	{
 		if( description )
 		{
-			if( description->isNotEmpty() )
+			if( description->hasCharacters() )
 				description->concat( " ", 1 );
 			description->concat( token );
 		}
