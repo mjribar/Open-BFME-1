@@ -1,7 +1,19 @@
-// cl: /O2 /Ob1 /DNDEBUG /MD /EHsc /G5 /Iinputs/reference/shims/stringinline
+// cl: /O2 /Ob1 /DNDEBUG /MD /EHsc /G5 /Igame/Libraries/Source/WWVegas/WWLib
 
 #include <new>
-#include "StringInline.h"
+#include "ascii_string.h"
+
+class UnicodeString : public StringBase<unsigned short>
+{
+public:
+	UnicodeString() : StringBase<unsigned short>() {}
+	UnicodeString(const unsigned short *text) : StringBase<unsigned short>(text) {}
+	UnicodeString(const UnicodeString &other) : StringBase<unsigned short>(other) {}
+	~UnicodeString() {}
+	static UnicodeString TheEmptyString;
+	void __cdecl format(UnicodeString format, ...);
+	int compareNoCase(const UnicodeString &other) const;
+};
 extern void b_0009e650();
 extern void b_0009d020();
 
@@ -295,7 +307,7 @@ bool BfmeAptScreenSkirmish::rva0057BE50()
 	GameSlot slot;
 	{
 		UnicodeString userName = m_preferences.getUserName();
-		slot.m_name = userName;
+		slot.m_name.set(userName);
 	}
 	{
 		GameSlotConnectInfo connectInfo;
