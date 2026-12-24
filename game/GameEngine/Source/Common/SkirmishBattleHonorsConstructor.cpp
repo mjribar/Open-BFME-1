@@ -29,8 +29,8 @@ class UserPreferences
 public:
 	UserPreferences(void);
 	virtual ~UserPreferences(void);
-	virtual Bool load(const UnicodeString &filename);
 	virtual Bool load(AsciiString filename);
+	virtual Bool load(const UnicodeString &filename);
 	void setAsciiString(AsciiString key, AsciiString value);
 	void setBool(AsciiString key, Bool value);
 
@@ -126,6 +126,8 @@ class SkirmishBattleHonors : public UserPreferences
 {
 public:
 	SkirmishBattleHonors(UnicodeString userName);
+	virtual ~SkirmishBattleHonors(void) {}
+	virtual Bool write(void);
 
 private:
 	Rva004D8EE0 m_values;
@@ -135,7 +137,6 @@ extern AsciiString GameInfoToAsciiString(const GameInfo *game, Bool includeSlots
 extern Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options,
 	Bool includeSlots);
 
-#pragma comment(linker, "/alternatename:?compare@UnicodeString@@QBEHABV1@@Z=?j_000226ec@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0UserPreferences@@QAE@XZ=?j_0004b19b@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0Rva00003409Open2SlotOwner@@QAE@XZ=?j_00003409@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Rva00003409Open2SlotOwner@@UAE@XZ=?j_00008797@@YAXXZ")
@@ -146,7 +147,8 @@ extern Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options,
 
 SkirmishBattleHonors::SkirmishBattleHonors(UnicodeString userName)
 {
-	if (userName.compare(UnicodeString::TheEmptyString) != 0)
+	if (((const StringBase<unsigned short> *)&userName)->compare(
+		*(const StringBase<unsigned short> *)&UnicodeString::TheEmptyString) != 0)
 	{
 		BfmeUnicodeStringArgumentView0009E130 filename(userName);
 		// The facade omits concat(text, length); retail calls StringBase's
