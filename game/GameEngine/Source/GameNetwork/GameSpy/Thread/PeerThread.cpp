@@ -47,6 +47,7 @@ extern "C" void qr2_keybuffer_add(void *keybuffer, int keyid);
 #include "GameNetwork/GameSpy/BuddyThread.h"
 #include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpy/PeerThread.h"
+namespace _STL { template <> void deque<PeerResponse, allocator<PeerResponse> >::_M_push_back_aux_v(const PeerResponse &); }
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameNetwork/GameSpy/ThreadUtils.h"
 

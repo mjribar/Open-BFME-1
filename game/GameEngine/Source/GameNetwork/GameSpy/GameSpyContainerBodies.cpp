@@ -124,6 +124,11 @@ namespace _STL
 template <>
 void _Construct(PeerResponse *p, const PeerResponse &val);
 
+// Retail 0x00648920 lives in GameSpyThreadDequeBodies.cpp; avoid emitting a
+// trivial-element copy here.
+template <>
+void deque<PeerResponse, allocator<PeerResponse> >::_M_push_back_aux_v(const PeerResponse &);
+
 class DequePingRequestThunkShim
 {
 public:
@@ -259,3 +264,6 @@ void BfmeStagingRoomSetAnchor(BfmeStagingRoomSet &rooms, GameSpyStagingRoom *roo
 {
 	rooms.insert(room);
 }
+
+template PeerResponse **_STL::copy<PeerResponse **, PeerResponse **>(PeerResponse **, PeerResponse **, PeerResponse **);
+template PeerResponse **_STL::copy_backward<PeerResponse **, PeerResponse **>(PeerResponse **, PeerResponse **, PeerResponse **);
