@@ -48,10 +48,18 @@ static _Locale_impl *_bfme_acquire(_Locale_impl *impl)
 }
 
 // ??0locale@_STL@@QAE@XZ
-locale::locale(void)
+inline __declspec(noinline) locale::locale(void)
 {
 	_M_impl = 0;
 	_M_impl = _bfme_acquire(_Bfme_classic_locale);
 }
 
 }
+
+inline void *__cdecl operator new(unsigned int, void *p) { return p; }
+// ?forceLocaleDefaultCtor@@YAXPAVlocale@_STL@@@Z absent-from-retail
+static void forceLocaleDefaultCtor(_STL::locale *dst)
+{
+	new (dst) _STL::locale();
+}
+static void (*volatile s_localeDefaultCtorAnchor)(_STL::locale *) = &forceLocaleDefaultCtor;
