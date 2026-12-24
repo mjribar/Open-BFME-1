@@ -17,10 +17,16 @@ class INI { public: const char *getNextToken(const char *seps=0); };
 class NameKeyGenerator { public: NameKeyType nameToKey(const char *); };
 extern NameKeyGenerator *TheNameKeyGenerator;
 class Rva000BD260 { public: static void parseIndexListVector(INI *,void *,void *,const void *); };
-// dir32,0x012B4180: the name list both parseIndexListVector calls pass sits at
-// retail 0x012B4180; the old spelling encoded the parser own 0x00377AF0
-// instead, and no unit defines the array, so it keeps the address as its name.
-extern const char *const g_Va012B4180[];
+// Retail .data 0x012B4180: three command-source name pointers and a NULL
+// terminator (16 bytes), read from lotrbfme.exe (matches Zero Hour's
+// TheCommandSourceMaskNames prefix in AI.h).
+const char *g_Va012B4180[] =
+{
+    "FROM_PLAYER",
+    "FROM_SCRIPT",
+    "FROM_AI",
+    0
+};
 // Enumeration identity is unproved; the callback writes 32-bit table indices.
 enum Index00377AF0 { Index00377AF0_Unknown = -1 };
 typedef _STL::vector<Index00377AF0> IndexList00377AF0;
