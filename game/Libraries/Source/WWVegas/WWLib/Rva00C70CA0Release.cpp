@@ -1,5 +1,7 @@
 // cl: /O2 /Ob0 /DNDEBUG /MD
 
+extern int g_bfmeCountWE;
+
 namespace _STL
 {
 
@@ -12,14 +14,13 @@ public:
 };
 
 extern _Locale_impl *_Bfme_classic_locale;
-extern int _Bfme_classic_locale_refs;
 
 void rva00C70CA0Release(void)
 {
-	if (_Bfme_classic_locale_refs > 0)
+	if (::g_bfmeCountWE > 0)
 	{
 		_Bfme_classic_locale->_bfme_decr();
-		--_Bfme_classic_locale_refs;
+		--::g_bfmeCountWE;
 	}
 }
 
