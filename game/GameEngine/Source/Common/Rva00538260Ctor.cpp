@@ -3,9 +3,11 @@
 namespace _STL {
 class ios_base
 {
+public:
+	virtual ~ios_base();
+
 protected:
 	ios_base();
-	virtual void handle();
 
 private:
 	char m_pad[0x50];
