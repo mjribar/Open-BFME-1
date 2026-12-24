@@ -133,11 +133,11 @@ public:
 	virtual void slot0C() = 0;
 };
 
-// void * mapped type: targets/game/reverse/symbols.csv pins retail's shared hashtable::begin
-// body at 0x00611610 under this instantiation, and ICF gives every int-keyed
-// pointer map that same body.  The element's own type is applied at the single
-// place the body uses it, below.
-typedef _STL::hash_map<int, void *> Rva006174D0Map;
+// BfmeItemAM * mapped type: targets/game/reverse/symbols.csv pins this
+// instantiation's hashtable::begin solely to retail 0x00611610 (ILT 0x00047DC5),
+// whereas void * also carries an older pin at 0x000D09C0.
+class BfmeItemAM;
+typedef _STL::hash_map<int, BfmeItemAM *> Rva006174D0Map;
 
 struct Rva006174D0State
 {
