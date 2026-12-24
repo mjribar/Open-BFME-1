@@ -133,10 +133,17 @@ UDP::UDP()
   myPort=0;
 }
 
+extern "C" __declspec(dllimport) int __stdcall shutdown(SOCKET socket, int how);
+
 UDP::~UDP()
 {
-	if (fd)
+	char pending[1024];
+	if (fd != static_cast<SOCKET>(-1)) {
+		shutdown(fd, 2);
+		while (recvfrom(fd, pending, sizeof(pending), 0, 0, 0) > 0) {
+		}
 		closesocket(fd);
+	}
 }
 
 Int UDP::Bind(const char *Host,UnsignedShort port)

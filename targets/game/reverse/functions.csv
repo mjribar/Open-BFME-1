@@ -165217,7 +165217,7 @@ uw_00c46128,,0x00C46128,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;obj
 uw_00c46150,,0x00C46150,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c46170,,0x00C46170,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c46190,,0x00C46190,8,game/gen_small/uw_gen_001.cpp,matched,gen-funclet;object-symbol=$L300
-uw_00c461d0,,0x00C461D0,14,game/GameEngine/Source/GameNetwork/Transport.cpp,matched,gen-funclet;parent=?init@Transport@@QAE_NPBUTransportAddress@@@Z;object-symbol=$L39049;eh-state-pin $L39044->$L39049: retail unwind map (?init@Transport@@QAE_NPBUTransportAddress@@@Z states [0]) binds this address to $L39049;repin-model=claude-opus-5.5
+uw_00c461d0,,0x00C461D0,14,game/GameEngine/Source/GameNetwork/Transport.cpp,matched,gen-funclet;parent=?init@Transport@@QAE_NPBUTransportAddress@@@Z;object-symbol=$L39797;eh-state-pin $L39044->$L39049: retail unwind map (?init@Transport@@QAE_NPBUTransportAddress@@@Z states [0]) binds this address to $L39049;repin-model=claude-opus-5.5;eh-state-pin $L39049->$L39797: retail unwind map (?init@Transport@@QAE_NPBUTransportAddress@@@Z states [0]) binds this address to $L39797;repin-model=antigravity
 uw_00c461f0,,0x00C461F0,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c46210,,0x00C46210,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
 uw_00c46230,,0x00C46230,8,game/gen_small/uw_gen_008.cpp,matched,gen-funclet;object-symbol=$L1317
