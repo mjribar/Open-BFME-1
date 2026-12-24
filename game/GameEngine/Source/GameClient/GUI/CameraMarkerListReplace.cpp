@@ -35,9 +35,7 @@ public:
 		const char *thisText = m_data ? m_data->text : "";
 		Int result = memcmp( thisText, thatText,
 			thisLength < thatLength ? thisLength : thatLength );
-		if ( result != 0 )
-			return result;
-		return thisLength - thatLength;
+		return result != 0 ? result : thisLength - thatLength;
 	}
 
 private:
