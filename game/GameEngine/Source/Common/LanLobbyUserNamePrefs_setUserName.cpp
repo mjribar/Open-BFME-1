@@ -23,6 +23,10 @@
 #include "Common/CustomMatchPreferences.h"
 #include "Common/IgnorePreferences.h"
 #include "Common/QuotedPrintable.h"
+#include "string_base.h"
+
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t> *)this)->releaseBuffer(); }
 
 class LanLobbyUserNamePrefs : public UserPreferences
 {
