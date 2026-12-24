@@ -210,7 +210,15 @@ public:
 	Bool byte_33a;							// +0x33a
 };
 
-class Object
+class Thing
+{
+public:
+	const Coord3D *getUnitDirectionVector2D() const;
+
+	void *m_vptr;
+};
+
+class Object : public Thing
 {
 public:
 	const ThingTemplate *getTemplate() const
@@ -230,12 +238,10 @@ public:
 	Player *getControllingPlayer() const;
 	Bool crushPolicy(Object *otherObject, CrushSquishTestType test) const;
 	Real bfmeGetNonnegativePreferredLocomotorHeight() const;
-	const Coord3D *getUnitDirectionVector2D() const;
 	Bool testStatus(int status) const;
 	Bool isSignificantlyAboveTerrain() const;
 	int getLayer() const;
 
-	void *m_vptr;
 	ThingTemplate *m_template;				// +0x04
 	UnsignedByte m_pad008[0x38 - 0x08];
 	Coord3D m_position;						// +0x38
