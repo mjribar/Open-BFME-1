@@ -34,19 +34,23 @@ struct Rva00405E80TreeNode
 	Rva00405E80TreeNode *right;
 };
 
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z")();
+
 class Rva00405E80Tree
 {
 public:
 	Rva00405E80TreeNode *header;
 	int size;
 
-	void eraseNodes(Rva00405E80TreeNode *node);
-
 	__forceinline void clear()
 	{
 		if (size != 0)
 		{
-			eraseNodes(header->parent);
+			typedef void (Rva00405E80Tree::*Fn)(Rva00405E80TreeNode *);
+			union { void (*fn)(); Fn method; } u = {
+				__identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_004041b0_p32pod@@@_STL@@@2@@Z")
+			};
+			(this->*u.method)(header->parent);
 			header->left = header;
 			header->parent = 0;
 			header->right = header;
@@ -99,7 +103,7 @@ public:
 extern void *g_Rva00F36E5C;
 #define g_rva00889690 ( *(Rva00889690Obj **)&g_Rva00F36E5C )
 extern void __cdecl _bfme_debugRecordCallsite(int kind);
-extern void __cdecl bfmeResolveZones(int sourceZone, int targetZone,
+extern "C" void __cdecl __identifier("?bfmeResolveZones@@YAXHHPAG00@Z")(int sourceZone, int targetZone,
 	UShort *zoneEquivalency18, UShort *zoneListHeadsBB98, UShort *zoneListNext17718, int size);
 
 class PathfindZoneManager
@@ -133,7 +137,7 @@ private:
 			target.zone = (UShort)sourceZone;
 			return;
 		}
-		bfmeResolveZones(sourceZone, targetZone, zoneEquivalency18, zoneListHeadsBB98,
+		__identifier("?bfmeResolveZones@@YAXHHPAG00@Z")(sourceZone, targetZone, zoneEquivalency18, zoneListHeadsBB98,
 				zoneListNext17718, maxZone);
 	}
 
