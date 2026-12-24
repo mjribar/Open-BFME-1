@@ -28,7 +28,7 @@ private:
 	_Locale_impl *_M_impl;
 };
 
-locale::locale(const locale &L) : _M_impl(0)
+inline __declspec(noinline) locale::locale(const locale &L) : _M_impl(0)
 {
 	_Locale_impl *impl = L._M_impl;
 	impl->incrementReference();
@@ -36,3 +36,11 @@ locale::locale(const locale &L) : _M_impl(0)
 }
 
 }
+
+inline void *__cdecl operator new(unsigned int, void *p) { return p; }
+// ?forceLocaleCopyCtor@@YAXPAVlocale@_STL@@ABV12@@Z absent-from-retail
+static void forceLocaleCopyCtor(_STL::locale *dst, const _STL::locale &src)
+{
+	new (dst) _STL::locale(src);
+}
+static void (*volatile s_localeCopyCtorAnchor)(_STL::locale *, const _STL::locale &) = &forceLocaleCopyCtor;
