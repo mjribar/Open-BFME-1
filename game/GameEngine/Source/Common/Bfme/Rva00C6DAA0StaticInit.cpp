@@ -1,5 +1,7 @@
 // cl: /O2 /MD
 extern void j_000203ce(void);
+extern "C" int __cdecl atexit(void (__cdecl *callback)());
+void bfmeForward_00C70E10(void);
 
 class Rva00C6DAA0Init
 {
@@ -11,8 +13,8 @@ public:
 		union { void (*function)(void); Member method; } call;
 		call.function = (void (*)(void))j_000203ce;
 		(this->*call.method)(L"false", &allocator);
+		atexit(bfmeForward_00C70E10);
 	}
-	~Rva00C6DAA0Init();
 };
 
 // 0x0130C0B0 is recorded (DIR32) as ?TheBfmeObject_00C70E10@@3VGen_00C70E10Target@@A,
