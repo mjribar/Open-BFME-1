@@ -58,7 +58,13 @@ void INI::parseVideoDefinition(INI *ini)
 	defaultVideo = TheVideoPlayer->getVideo(AsciiString("DefaultVideoData"));
 	if (defaultVideo != 0)
 	{
-		video = *defaultVideo;
+		video.m_filename.StringBase<char>::set(defaultVideo->m_filename);
+		video.m_internalName.StringBase<char>::set(defaultVideo->m_internalName);
+		video.m_commentForWB.StringBase<char>::set(defaultVideo->m_commentForWB);
+		video.m_hasSubtitles = defaultVideo->m_hasSubtitles;
+		video.m_volume = defaultVideo->m_volume;
+		video.m_isDefault = defaultVideo->m_isDefault;
+		video.m_subtitleManager = defaultVideo->m_subtitleManager;
 		video.m_isDefault = 0;
 	}
 	((StringBase<char> *)&video.m_internalName)->set(c, c ? strlen(c) : 0);
