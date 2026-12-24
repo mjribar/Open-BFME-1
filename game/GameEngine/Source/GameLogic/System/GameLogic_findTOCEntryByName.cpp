@@ -21,9 +21,7 @@ public:
 		const char *thisText = m_data ? m_data + 8 : "";
 		int length = thisLength < otherLength ? thisLength : otherLength;
 		int result = memcmp( thisText, otherText, length );
-		if (result != 0)
-			return result;
-		return thisLength - otherLength;
+		return result != 0 ? result : thisLength - otherLength;
 	}
 
 	bool operator==( const AsciiString &other ) const
