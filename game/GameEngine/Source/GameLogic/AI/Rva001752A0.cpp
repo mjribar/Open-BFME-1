@@ -12,7 +12,7 @@ enum WeaponSlotType { WEAPONSLOT_DUMMY = 0 };
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
-extern void b_000fb930();
+extern "C" void __identifier("?normalize@Coord3D@@QAEXXZ")();
 class Rva001752A0CoordCalls
 {
 public:
@@ -21,7 +21,7 @@ public:
     {
         typedef void (Rva001752A0CoordCalls::*Call)();
         union { void (*raw)(); Call call; } target;
-        target.raw = b_000fb930;
+        target.raw = __identifier("?normalize@Coord3D@@QAEXXZ");
         (this->*target.call)();
     }
 };
@@ -56,8 +56,8 @@ struct Rva001752A0RadiusView
     Real m_bfmeBC;
 };
 
-extern void b_003edf90();
-extern void b_003eac80();
+extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")();
+extern "C" void __identifier("?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z")();
 
 class Pathfinder
 {
@@ -67,7 +67,7 @@ public:
     {
         typedef Bool (Pathfinder::*Call)(Object *, const Coord3D *, const Coord3D *, const LocomotorSet *);
         union { void (*raw)(); Call call; } target;
-        target.raw = b_003edf90;
+        target.raw = __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z");
         return (this->*target.call)(obj, from, to, locomotor);
     }
     int bfmeCellTypeFourWithFlag(const Coord3D *pos, PathfindLayerEnum layer);
@@ -76,7 +76,7 @@ public:
     {
         typedef Bool (Pathfinder::*Call)(Object *, const LocomotorSet &, Coord3D *);
         union { void (*raw)(); Call call; } target;
-        target.raw = b_003eac80;
+        target.raw = __identifier("?adjustToPossibleDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAUCoord3D@@@Z");
         return (this->*target.call)(obj, locomotorSet, dest);
     }
 };
@@ -103,15 +103,13 @@ public:
 
 
 
-class TerrainLogic;
-
-class Rva001A7C20TerrainLogic
+class TerrainLogic
 {
 public:
     PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *pos);
 };
 
-extern void b_003f5e20();
+extern "C" void __identifier("?rva003F5E20@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@PAVWeapon@@_N@Z")();
 extern AI *TheAI;
 extern NameKeyGenerator *TheNameKeyGenerator;
 extern TerrainLogic *TheTerrainLogic;
@@ -156,7 +154,7 @@ bool Rva001752A0(Coord3D *destination, Object *source, Object *victim)
         Pathfinder *pathfinder = TheAI->pathfinder();
         typedef Bool (BfmePathfinderMethods::*Check)(const Object *, const Coord3D *, const Weapon *, int);
         union { void (*raw)(); Check check; } checkTarget;
-        checkTarget.raw = b_003f5e20;
+        checkTarget.raw = __identifier("?rva003F5E20@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@PAVWeapon@@_N@Z");
         pathCheck = (((BfmePathfinderMethods *)pathfinder)->*checkTarget.check)(source, &victimPos, source->getCurrentWeapon(0), 0);
         if (pathCheck && TheAI->pathfinder()->slowDoesPathExist003EDF90(source, position, destination, 0))
             return true;
@@ -186,7 +184,7 @@ bool Rva001752A0(Coord3D *destination, Object *source, Object *victim)
             candidate.z -= delta.z;
             if (TheAI->pathfinder()->slowDoesPathExist003EDF90(source, position, &candidate, 0))
                 goto found;
-            if (((Rva001A7C20TerrainLogic *)TheTerrainLogic)->getLayerForDestination(source, &candidate) > LAYER_GROUND ||
+            if (TheTerrainLogic->getLayerForDestination(source, &candidate) > LAYER_GROUND ||
                 (unsigned char)TheAI->pathfinder()->bfmeCellTypeFourWithFlag(&candidate, LAYER_GROUND))
                 specialCell = true;
         }
