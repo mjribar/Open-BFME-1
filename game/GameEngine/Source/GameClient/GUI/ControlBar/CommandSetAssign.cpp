@@ -17,10 +17,12 @@
 
 #include "ascii_string.h"
 
+extern void j_00048725();
+
 class ScienceInfoBase
 {
 public:
-	ScienceInfoBase &operator=(const ScienceInfoBase &other); // ILT 0x00048725
+	typedef ScienceInfoBase &(ScienceInfoBase::*AssignFn)(const ScienceInfoBase &);
 
 private:
 	char m_bfmeHead[0x0C];
@@ -43,7 +45,8 @@ private:
 // ??4CommandSet@@QAEAAV0@ABV0@@Z
 CommandSet &CommandSet::operator=(const CommandSet &other)
 {
-	ScienceInfoBase::operator=(other);
+	union { void (*fn)(); ScienceInfoBase::AssignFn method; } baseAssign = { j_00048725 };
+	(static_cast<ScienceInfoBase *>(this)->*baseAssign.method)(other);
 
 	m_name = other.m_name;
 
