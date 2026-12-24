@@ -29,22 +29,17 @@ private:
 	unsigned char m_data[4];
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
-class DieModuleData : public Snapshot
-{
-public:
-	virtual ~DieModuleData() {}
-
-private:
-	unsigned char m_data[0x2c];
-};
-
-class __declspec(novtable) InstantDeathBehaviorModuleData : public DieModuleData
+// Retail ~InstantDeathBehaviorModuleData (0x00201840) restores Snapshot's
+// vtable directly without calling DieModuleData::~DieModuleData (0x00101EB0);
+// keep the 0x2c DieMuxData layout inline so this TU does not emit a duplicate
+// ??1DieModuleData@@UAE@XZ COMDAT against DieModuleDataDestructorThunk.cpp.
+class __declspec(novtable) InstantDeathBehaviorModuleData : public Snapshot
 {
 public:
 	virtual ~InstantDeathBehaviorModuleData();
 
 private:
+	unsigned char m_dieMuxData[0x2c];
 	std::vector<const FXList *> m_fx;
 	std::vector<const ObjectCreationList *> m_ocls;
 	std::vector<const WeaponTemplate *> m_weapons;
