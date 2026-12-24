@@ -8,7 +8,7 @@
 #include <streambuf>
 
 template <>
-_STL::locale
+inline __declspec(noinline) _STL::locale
 _STL::basic_streambuf<wchar_t, _STL::char_traits<wchar_t> >::pubimbue(const _STL::locale &loc)
 {
 	this->imbue(loc);
@@ -16,3 +16,7 @@ _STL::basic_streambuf<wchar_t, _STL::char_traits<wchar_t> >::pubimbue(const _STL
 	_M_locale = loc;
 	return previous;
 }
+
+typedef _STL::basic_streambuf<wchar_t, _STL::char_traits<wchar_t> > WideStreambuf;
+typedef _STL::locale (WideStreambuf::*WideStreambufPubimbuePtr)(const _STL::locale &);
+static volatile WideStreambufPubimbuePtr s_wideStreambufPubimbueAnchor = &WideStreambuf::pubimbue;
