@@ -42,6 +42,21 @@ public:
 
 namespace _STL
 {
+	template <bool __threads, int __inst>
+	class __node_alloc
+	{
+		static void _M_deallocate(void *p, unsigned int n);
+
+	public:
+		static void deallocate(void *p, unsigned int n)
+		{
+			if (n > 128)
+				::operator delete(p);
+			else
+				_M_deallocate(p, n);
+		}
+	};
+
 	template <typename T> class allocator
 	{
 		int m_value;
@@ -50,7 +65,13 @@ namespace _STL
 	template <typename T, typename Alloc> struct _Vector_base
 	{
 		_Vector_base(unsigned count, const Alloc &alloc);
-		~_Vector_base();
+		~_Vector_base()
+		{
+			if (m_start)
+				__node_alloc<true, 0>::deallocate(
+					m_start,
+					(unsigned)(m_storage - m_start) * sizeof(T));
+		}
 		T *m_start;
 		T *m_finish;
 		T *m_storage;
