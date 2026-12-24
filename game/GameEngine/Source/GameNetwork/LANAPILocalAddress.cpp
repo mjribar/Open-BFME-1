@@ -101,20 +101,25 @@ private:
 	UDP *m_udp;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+template <class T>
+class StringBase
 {
 public:
-	void set(const char *text, Int length);
+	void set(const T *text, Int length);
 
+protected:
+	void *m_data;
+};
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
+class AsciiString : public StringBase<char>
+{
+public:
 	AsciiString &operator=(const char *text)
 	{
 		set(text, text ? (Int)strlen(text) : 0);
 		return *this;
 	}
-
-private:
-	void *m_data;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
