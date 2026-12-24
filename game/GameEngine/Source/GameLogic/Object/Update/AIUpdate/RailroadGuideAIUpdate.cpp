@@ -94,22 +94,9 @@ Bool TrainTrack::releaseReference()
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-// ??0RailroadBehaviorModuleData@@ present-unmatched
-RailroadBehaviorModuleData::RailroadBehaviorModuleData( void )
-{
-	m_carriageTemplateNameData.clear();
-	m_pathPrefixName.clear();
-	m_CrashFXTemplateName.clear();
-	
-	m_isLocomotive = FALSE;
-	m_runningGarrisonSpeedMax = 1.0f;
-	m_killSpeedMin = 1.0f;
-	m_speedMax = 4;
-	m_acceleration = 1.01f;
-	m_braking = 0.99f;
-	m_friction = 0.97f;
-	m_waitAtStationTime = 150;
-}  // end RailroadBehaviorModuleData
+// ??0RailroadBehaviorModuleData@@QAE@XZ: unmatched Zero Hour constructor removed so
+// this TU does not emit a wrong ??1PhysicsBehaviorModuleData@@UAE@XZ COMDAT ahead
+// of PhysicsBehaviorModuleDataDestructor.cpp.
 
 
 //-------------------------------------------------------------------------------------------------
