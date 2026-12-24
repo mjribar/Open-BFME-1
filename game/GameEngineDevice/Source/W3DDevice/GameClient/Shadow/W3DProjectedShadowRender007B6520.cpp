@@ -170,7 +170,12 @@ class W3DProjectedShadowManager { public:
  ShadowPair007B6D30 *m_14;
  void *m_18; Shadow007B6D30 *m_1c;
  void flush007B14A0(unsigned,ShadowTexture007B6D30 *,ShadowTexture007B6D30 *,int);
- void queue007B4FE0(Shadow007B6D30 *,int,int);
+ __forceinline void callQueue(Shadow007B6D30 *s,int a,int b) {
+  extern void d_007b4fe0();
+  typedef void (W3DProjectedShadowManager::*Fn)(Shadow007B6D30 *,int,int);
+  union { void (*fn)(); Fn method; } u = { d_007b4fe0 };
+  (this->*u.method)(s,a,b);
+ }
  void project007B23F0(ShadowPair007B6D30 *);
  int render007B6520(RenderInfoClass&);
  int renderShadows(RenderInfoClass&);
@@ -178,10 +183,12 @@ class W3DProjectedShadowManager { public:
 #include <d3d8.h>
 extern unsigned number_of_DX8_calls;
 class DX8Wrapper {
-public:
+ friend class W3DProjectedShadowManager;
+protected:
  static unsigned RenderStates[256];
  static unsigned render_state_changes;
  static IDirect3DDevice8 *D3DDevice;
+public:
  static bool Has_Stencil();
  static void Set_DX8_Render_State007B6520(unsigned long,unsigned);
  static void Get_DX8_Render_State_Value_Name(StringClass &,unsigned long,unsigned);
@@ -258,7 +265,7 @@ int W3DProjectedShadowManager::render007B6520(RenderInfoClass &)
        lastType=type;
       }
       if (!shadow->object70 || shadow->object70->Is_Really_Visible()) {
-       queue007B4FE0(shadow,passCount,passIndex);
+       callQueue(shadow,passCount,passIndex);
        if (passIndex==0) ++projectionCount;
       }
      }
