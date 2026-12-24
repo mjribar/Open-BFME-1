@@ -69,7 +69,8 @@ template <typename T> class StringBase
 
 private:
 	StringBase();
-	~StringBase();
+	void releaseBuffer();
+	~StringBase() { releaseBuffer(); }
 
 	void *m_data;
 };
