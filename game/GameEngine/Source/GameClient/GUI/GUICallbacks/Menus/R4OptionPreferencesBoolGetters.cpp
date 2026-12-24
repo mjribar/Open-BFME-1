@@ -49,11 +49,25 @@ extern "C" __declspec( dllimport ) int __cdecl _strcmpi( const char *a, const ch
 extern "C" __declspec( dllimport ) int __cdecl atoi( const char *text );
 extern "C" __declspec( dllimport ) double __cdecl atof( const char *text );
 
+extern "C" void __identifier("??0?$StringBase@D@@AAE@PBD@Z")();
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")();
+extern void j_0000aeac();
+
 struct CustomAsciiStringShim
 {
 	void *m_data;
-	void init( const char *s );                     ///< body at 0x00888BC0
-	void destroy( void );                           ///< body at 0x00887940
+	__forceinline void callInit( const char *s )
+	{
+		typedef void (CustomAsciiStringShim::*Fn)( const char * );
+		union { void (*fn)(); Fn method; } u = { __identifier("??0?$StringBase@D@@AAE@PBD@Z") };
+		(this->*u.method)( s );
+	}
+	__forceinline void callDestroy( void )
+	{
+		typedef void (CustomAsciiStringShim::*Fn)( void );
+		union { void (*fn)(); Fn method; } u = { __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ") };
+		(this->*u.method)();
+	}
 };
 
 struct CustomStringDataShim
@@ -70,7 +84,12 @@ struct CustomMapNodeShim
 struct CustomPreferenceMapShim
 {
 	CustomMapNodeShim *m_header;                    ///< doubles as the end sentinel
-	CustomMapNodeShim *find( CustomAsciiStringShim *key );   ///< ILT thunk at 0x0000AEAC
+	__forceinline CustomMapNodeShim *callFind( CustomAsciiStringShim *key )
+	{
+		typedef CustomMapNodeShim *(CustomPreferenceMapShim::*Fn)( CustomAsciiStringShim * );
+		union { void (*fn)(); Fn method; } u = { ::j_0000aeac };
+		return (this->*u.method)( key );
+	}
 };
 
 // Only the single byte each getter reads is reconstructed; no field layout is
@@ -133,11 +152,11 @@ public:
 	Bool OptionPreferences::GETTER( void )                                    \
 	{                                                                         \
 		CustomAsciiStringShim key;                                            \
-		key.init( KEY );                                                      \
+		key.callInit( KEY );                                                      \
 		CustomPreferenceMapShim *map =                                        \
 			(CustomPreferenceMapShim *)( (unsigned char *)this + 4 );          \
-		CustomMapNodeShim *node = map->find( &key );                          \
-		key.destroy();                                                        \
+		CustomMapNodeShim *node = map->callFind( &key );                          \
+		key.callDestroy();                                                        \
 		if ( node == map->m_header )                                          \
 			return localGlobalData()->m_bytes[ OFFSET ];                          \
 		CustomStringDataShim *data = node->m_value;                           \
@@ -166,11 +185,11 @@ R4_PREF_BODY( getSendDelay,                   "SendDelay",                   0xC
 Bool OptionPreferences::getUseEAX3( void )
 {
 	CustomAsciiStringShim key;
-	key.init( "UseEAX3" );
+	key.callInit( "UseEAX3" );
 	CustomPreferenceMapShim *map =
 		(CustomPreferenceMapShim *)( (unsigned char *)this + 4 );
-	CustomMapNodeShim *node = map->find( &key );
-	key.destroy();
+	CustomMapNodeShim *node = map->callFind( &key );
+	key.callDestroy();
 	if ( node == map->m_header )
 		return 0;
 	CustomStringDataShim *data = node->m_value;
@@ -181,11 +200,11 @@ Bool OptionPreferences::getUseEAX3( void )
 Bool OptionPreferences::getAlternateMouseSetup( void )
 {
 	CustomAsciiStringShim key;
-	key.init( "AlternateMouseSetup" );
+	key.callInit( "AlternateMouseSetup" );
 	CustomPreferenceMapShim *map =
 		(CustomPreferenceMapShim *)( (unsigned char *)this + 4 );
-	CustomMapNodeShim *node = map->find( &key );
-	key.destroy();
+	CustomMapNodeShim *node = map->callFind( &key );
+	key.callDestroy();
 	if ( node == map->m_header )
 		return localGlobalData()->m_bytes[ 0x60 ];
 	CustomStringDataShim *data = node->m_value;
@@ -196,11 +215,11 @@ Bool OptionPreferences::getAlternateMouseSetup( void )
 float OptionPreferences::getBrightness( void )
 {
 	CustomAsciiStringShim key;
-	key.init( "Brightness" );
+	key.callInit( "Brightness" );
 	CustomPreferenceMapShim *map =
 		(CustomPreferenceMapShim *)( (unsigned char *)this + 4 );
-	CustomMapNodeShim *node = map->find( &key );
-	key.destroy();
+	CustomMapNodeShim *node = map->callFind( &key );
+	key.callDestroy();
 	if ( node == map->m_header )
 		return 50.0f;
 	CustomStringDataShim *data = node->m_value;
@@ -213,11 +232,11 @@ float OptionPreferences::getBrightness( void )
 	float OptionPreferences::GETTER( void )                                   \
 	{                                                                         \
 		CustomAsciiStringShim key;                                             \
-		key.init( KEY );                                                       \
+		key.callInit( KEY );                                                       \
 		CustomPreferenceMapShim *map =                                        \
 			(CustomPreferenceMapShim *)( (unsigned char *)this + 4 );           \
-		CustomMapNodeShim *node = map->find( &key );                           \
-		key.destroy();                                                         \
+		CustomMapNodeShim *node = map->callFind( &key );                           \
+		key.callDestroy();                                                         \
 		if ( node == map->m_header )                                           \
 			return TheAudio->getAudioSettings()->FIELD * 100.0f;                \
 		CustomStringDataShim *data = node->m_value;                            \
