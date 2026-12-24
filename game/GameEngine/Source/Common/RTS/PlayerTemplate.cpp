@@ -180,6 +180,15 @@ private:
 	void *m_data;
 };
 
+namespace _STL
+{
+template <>
+Real &map< AsciiString, Real, less<AsciiString>, allocator< pair<const AsciiString, Real> > >::operator[]( const AsciiString & );
+typedef map< AsciiString, Real, less<AsciiString>, allocator< pair<const AsciiString, Real> > > BfmePtTimeMap;
+template pair<const AsciiString, Real>::pair( const AsciiString &, const Real & );
+template pair<BfmePtTimeMap::iterator, bool>::pair( const BfmePtTimeMap::iterator &, const bool & );
+}
+
 //-------------------------------------------------------------------------------------------------
 /*static*/ void PlayerTemplate::parseProductionTimeChange( INI* ini, void *instance, void *store, const void* /*userData*/ )
 {
