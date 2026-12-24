@@ -19,7 +19,10 @@ private:
 };
 
 // ?setName@SubsystemInterface@@QAEXVAsciiString@@@Z
-void SubsystemInterface::setName(AsciiString name)
+inline __declspec(noinline) void SubsystemInterface::setName(AsciiString name)
 {
 	m_name = name;
 }
+
+typedef void (SubsystemInterface::*SubsystemInterfaceSetNamePtr)(AsciiString);
+static volatile SubsystemInterfaceSetNamePtr s_subsystemInterfaceSetNameAnchor = &SubsystemInterface::setName;
