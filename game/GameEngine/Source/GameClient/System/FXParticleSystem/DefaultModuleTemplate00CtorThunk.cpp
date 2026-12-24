@@ -23,6 +23,9 @@ public:
 template <int Category>
 class CategoryModuleTemplateBase : public ModuleTemplate, public CategoryModuleInfo<Category>
 {
+public:
+	// Defined out of line (CategoryModuleTemplateBase00DestructorThunk.cpp for <1>).
+	virtual ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
