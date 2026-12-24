@@ -42,26 +42,18 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 public:
 	AsciiString() {}
-	AsciiString( const AsciiString &other ) : m_data( other.m_data ) {}
+	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
 	~AsciiString() {}
-
-	void set( const char *text, int length ) { m_data.set( text, length ); }
 
 	AsciiString &operator=( const AsciiString &other )
 	{
-		m_data.set( other.m_data );
+		StringBase<char>::set( other );
 		return *this;
 	}
-
-	void set( const AsciiString &other ) { m_data.set( other.m_data ); }
-	void toLower() { m_data.toLower(); }
-	bool isNotEmpty() const { return m_data.isNotEmpty(); }
-
-	StringBase<char> m_data;
 };
 
 // ---------------------------------------------------------------------------
