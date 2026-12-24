@@ -1998,33 +1998,7 @@ enum {WAYPOINT_PATH_LIMIT=1024};
 //-------------------------------------------------------------------------------------------------
 // 
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/AIUpdateWaypointPath.cpp
-void AIUpdateInterface::setPathFromWaypoint(const Waypoint *way, const Coord2D *offset) 
-{
-	destroyPath();
-	m_path = newInstance(Path);
-	Coord3D pos = *getObject()->getPosition();
-	m_path->prependNode( &pos, LAYER_GROUND );
-	m_path->markOptimized();
-	int count = 0;
-	while (way) {
-		Coord3D wayPos = *way->getLocation();
-		wayPos.x += offset->x;
-		wayPos.y += offset->y;
-		if (way->getLink(0) == NULL) {
-			TheAI->pathfinder()->snapPosition(getObject(), &wayPos);
-		}
-		m_path->appendNode( &wayPos, LAYER_GROUND );
-		way = way->getLink(0);
-		count++;
-		if (count>WAYPOINT_PATH_LIMIT) break;
-	}
-	m_waitingForPath = FALSE;	 
-	TheAI->pathfinder()->setDebugPath(m_path);
-#ifdef SLEEPY_AI
-	// if we're no longer waiting for a path, make sure we wake up right away!
-	wakeUpNow();
-#endif
-}
+// ?setPathFromWaypoint@AIUpdateInterface@@QAEXPBVWaypoint@@PBUCoord2D@@@Z: retail body 0x00270B40 lives in game/GameEngine/Source/GameLogic/Object/Update/AIUpdateWaypointPath.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 // ?onObjectCreated@AIUpdateInterface@@ present-unmatched
