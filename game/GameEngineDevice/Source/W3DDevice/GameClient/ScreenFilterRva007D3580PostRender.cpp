@@ -48,7 +48,10 @@ extern View *TheTacticalView;
 // Retail 0x013071BC. ScreenBWFilter::m_curFadeValue is a different static at
 // 0x013071A8 (Rva007D1E60 postRender); naming both ScreenBWFilter collides.
 extern float ZoomFadeValue;
-extern char g_rva007A2330Flag;
+extern bool Rva012D6DFCShaderDirty;
+#define g_rva007A2330Flag Rva012D6DFCShaderDirty
+extern void j_000173c3();
+extern void j_0003fac6();
 /* ShaderClass::_PresetAlphaShader is declared below. */
 
 class BfmeTacticalView
@@ -144,7 +147,7 @@ public:
 Bool Rva007D3580::postRender(FilterModes mode, Coord2D &scrollDelta,
 	Bool &doExtraRender, Coord2D *displaySize)
 {
-	void *tex = bfmeEndRenderToTexture();
+	void *tex = ((void *(__cdecl *)())j_0003fac6)();
 	if (!tex)
 		return false;
 	if (!set(mode))
@@ -217,7 +220,7 @@ Bool Rva007D3580::postRender(FilterModes mode, Coord2D &scrollDelta,
 		sizeof(Vertex));
 
 	g_rva007A2330Flag = 1;
-	BaseHeightMapScorchSetShader(
+	((void (__cdecl *)(const ShaderClass &))j_000173c3)(
 		ShaderClass(ShaderClass::_PresetAlphaShader.bits | 7));
 	DX8Wrapper::Apply_Render_State_Changes();
 	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 4, 3);
