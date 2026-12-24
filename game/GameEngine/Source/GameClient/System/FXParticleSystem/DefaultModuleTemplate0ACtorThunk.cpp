@@ -23,11 +23,17 @@ public:
 template <int Category>
 class CategoryModuleTemplateBase : public ModuleTemplate, public CategoryModuleInfo<Category>
 {
+public:
+	// Defined out of line (CategoryModuleTemplateBase0ADestructorThunk.cpp for <0>).
+	virtual ~CategoryModuleTemplateBase();
 };
 
 template <int Category>
 class CategoryModuleTemplate : public CategoryModuleTemplateBase<Category>
 {
+public:
+	// Defined out of line (CategoryModuleTemplate0ADestructorThunk.cpp for <0>).
+	virtual ~CategoryModuleTemplate();
 };
 
 class DefaultColorModuleInfo
