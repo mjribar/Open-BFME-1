@@ -151863,7 +151863,7 @@ uw_00bfc8d8,,0x00BFC8D8,11,game/GameEngine/Source/GameLogic/Object/Die/DieModule
 uw_00bfc900,,0x00BFC900,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L14704
 uw_00bfc920,,0x00BFC920,8,game/GameEngine/Source/Common/System/DataChunk.cpp,matched,gen-funclet;parent=?open@CachedFileInputStream@@QAE_NVAsciiString@@@Z;object-symbol=$L35977;eh-state-pin $L35972->$L35977: retail unwind map (?open@CachedFileInputStream@@QAE_NVAsciiString@@@Z states [0]) binds this address to $L35977;repin-model=claude-opus-5.5
 uw_00bfc940,,0x00BFC940,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L14705
-uw_00bfc94b,,0x00BFC94B,8,game/GameEngine/Source/Common/System/DataChunkOutput.cpp,matched,gen-funclet;parent=??0DataChunkOutput@@QAE@PAVOutputStream@@@Z;object-symbol=$L876;eh-state-pin $L36792->$L876: retail unwind map (??0DataChunkOutput@@QAE@PAVOutputStream@@@Z states [1]) binds this address to $L876;repin-model=gpt-6-astra
+uw_00bfc94b,,0x00BFC94B,8,game/GameEngine/Source/Common/System/DataChunkOutput.cpp,matched,gen-funclet;parent=??0DataChunkOutput@@QAE@PAVOutputStream@@@Z;object-symbol=$L892;eh-state-pin $L36792->$L876: retail unwind map (??0DataChunkOutput@@QAE@PAVOutputStream@@@Z states [1]) binds this address to $L876;repin-model=gpt-6-astra;eh-state-pin $L876->$L892: retail unwind map (??0DataChunkOutput@@QAE@PAVOutputStream@@@Z states [1]) binds this address to $L892;repin-model=antigravity
 uw_00bfc970,,0x00BFC970,11,game/gen_small/uw_gen_014.cpp,matched,gen-funclet;object-symbol=$L14704
 uw_00bfc990,,0x00BFC990,11,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L530
 uw_00bfc9b0,,0x00BFC9B0,8,game/gen_small/uw_gen_012.cpp,matched,gen-funclet;object-symbol=$L526

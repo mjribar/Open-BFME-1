@@ -22,24 +22,24 @@ template <typename T>
 class StringBase
 {
     friend class AsciiString;
+public:
+    void concat(const T *, int);
+    __forceinline Int charLength() const { return m_data ? m_data->m_len : 0; }
 private:
     StringBase(const StringBase<T> &);
     StringBase(const T *);
     void releaseBuffer();	// 0x00887940: retail's string release; ~StringBase's 0x0005E490 stub is never called here
-    void concat(const T *, int);
     BfmeStringData *m_data;
 	friend class UnicodeString;
 };
 
-// The retail call sites inline these wrappers around the private char base.
-class AsciiString : private StringBase<char>
+// The retail call sites inline these wrappers around the char base.
+class AsciiString : public StringBase<char>
 {
 public:
     AsciiString(const char *text) : StringBase<char>(text) {}
     AsciiString(const AsciiString &other) : StringBase<char>(other) {}
     ~AsciiString() { releaseBuffer(); }
-    void concat(const char *text, int length);
-    Int getLength() const { return m_data ? m_data->m_len : 0; }
     const char *str() const { return m_data ? reinterpret_cast<const char *>(m_data + 1) : ""; }
 };
 
@@ -49,18 +49,12 @@ class UnicodeString
 public:
 	~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
-	int getLength(void) const
-	{
-		return m_data ? *(const UnsignedShort *)((const char *)m_data + 4) : 0;
-	}
-
 	const WideChar *str(void) const
 	{
 		static const WideChar nullChar = 0;
 		return m_data ? (const WideChar *)((const char *)m_data + 8) : &nullChar;
 	}
 
-private:
 	void *m_data;
 };
 
@@ -156,7 +150,7 @@ void DataChunkOutput::openDataChunk( char *name, unsigned short version )
 // two calls.
 void DataChunkOutput::writeAsciiString( const AsciiString& theString )
 {
-	UnsignedShort len = theString.getLength();
+	UnsignedShort len = theString.charLength();
 	fwrite( (const char *)&len, sizeof(UnsignedShort) , 1, m_tmp_file );
 	fwrite( theString.str(), len , 1, m_tmp_file );
 }
@@ -165,7 +159,7 @@ void DataChunkOutput::writeAsciiString( const AsciiString& theString )
 // The same shape, counted in WideChars rather than bytes.
 void DataChunkOutput::writeUnicodeString(UnicodeString theString)
 {
-	UnsignedShort len = theString.getLength();
+	UnsignedShort len = theString.m_data ? *(const UnsignedShort *)((const char *)theString.m_data + 4) : 0;
 	::fwrite((const char *)&len, sizeof(UnsignedShort), 1, m_tmp_file);
 	::fwrite((const char *)theString.str(), len * sizeof(WideChar), 1, m_tmp_file);
 }
