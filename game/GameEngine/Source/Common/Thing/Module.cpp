@@ -125,20 +125,11 @@ void Module::loadPostProcess( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0ObjectModule@@ present-unmatched
-ObjectModule::ObjectModule( Thing *thing, const ModuleData* moduleData ) : Module(moduleData)
-{ 
-	if (!moduleData)
-	{
-		DEBUG_CRASH(("module data may not be null\n"));
-		throw INI_INVALID_DATA;
-	}
-
-	DEBUG_ASSERTCRASH( thing, ("Thing passed to ObjectModule is NULL!\n") );
-	m_object = AsObject(thing);
-	DEBUG_ASSERTCRASH( m_object, ("Thing passed to ObjectModule is not an Object!\n") );
-
-}  // end ObjectModule
+// ??0ObjectModule@@QAE@PAVThing@@PBVModuleData@@@Z: retail body lives in
+// ObjectModuleConstructor.cpp; the Zero Hour body here was a second strong definition.
+// The removed body was the only caller of the matched inline AsObject row; keep it emitted.
+// ?forceModuleAsObject@@YAPAVObject@@PAVThing@@@Z absent-from-retail
+Object *forceModuleAsObject(Thing *thing) { return AsObject(thing); }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
