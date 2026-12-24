@@ -27,7 +27,7 @@ Coord3D::Coord3D(const Coord2D &that)
     z = 0.0f;
 }
 
-Coord3D::Coord3D(const Coord3DBase &that)
+inline __declspec(noinline) Coord3D::Coord3D(const Coord3DBase &that)
 {
     x = that.x;
     y = that.y;
@@ -202,7 +202,7 @@ static __forceinline float estimateLength3D(const Coord3D &coord)
     return az + length_estimate_factor * estimateLength2D(ax, ay);
 }
 
-float Coord3D::GetLengthEstimate() const
+inline __declspec(noinline) float Coord3D::GetLengthEstimate() const
 {
     return estimateLength3D(*this);
 }
@@ -313,7 +313,7 @@ Coord3D &Coord3D::SetZAxis()
     return *this;
 }
 
-void Coord3D::set(float x, float y, float z)
+inline __declspec(noinline) void Coord3D::set(float x, float y, float z)
 {
     this->x = x;
     this->y = y;
@@ -327,7 +327,7 @@ void Coord3D::set(const Coord3DBase *that)
     z = that->z;
 }
 
-void Coord3D::sub(const Coord3DBase *that)
+inline __declspec(noinline) void Coord3D::sub(const Coord3DBase *that)
 {
     x -= that->x;
     y -= that->y;
@@ -398,3 +398,14 @@ Debug &operator<<(Debug &debug, const Coord3D &coord)
     debug << "(" << coord.x << ", " << coord.y << ", " << coord.z << ")";
     return debug;
 }
+
+inline void *__cdecl operator new(unsigned int, void *p) { return p; }
+// ?forceCoord3DCtorBase@@YAXPAVCoord3D@@ABUCoord3DBase@@@Z absent-from-retail
+static void forceCoord3DCtorBase(Coord3D *dst, const Coord3DBase &src)
+{
+    new (dst) Coord3D(src);
+}
+static void (*volatile s_coord3dCtorBaseAnchor)(Coord3D *, const Coord3DBase &) = &forceCoord3DCtorBase;
+static float (Coord3D::*volatile s_coord3dGetLengthEstimateAnchor)() const = &Coord3D::GetLengthEstimate;
+static void (Coord3D::*volatile s_coord3dSetAnchor)(float, float, float) = &Coord3D::set;
+static void (Coord3D::*volatile s_coord3dSubAnchor)(const Coord3DBase *) = &Coord3D::sub;
