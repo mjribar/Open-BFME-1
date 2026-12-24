@@ -112,7 +112,13 @@ class Object
 {
 public:
 	Player *getControllingPlayer() const;
-	Bool isStealthedAndUndetected(const Player *player) const;
+	__forceinline Bool callIsStealthedAndUndetected(const Player *player) const
+	{
+		extern void j_00003b1b();
+		typedef Bool (Object::*Fn)(const Player *) const;
+		union { void (*fn)(); Fn method; } u = { j_00003b1b };
+		return (this->*u.method)(player);
+	}
 	Bool crushPolicy(Object *other, CrushSquishTestType test) const;
 	Bool rva001c7530();
 	Real bfmeGetNonnegativePreferredLocomotorHeight() const;
@@ -147,7 +153,13 @@ class Pathfinder
 {
 public:
 	Bool rva003E5E40(Object *obj);
-	void updateGoal(Object *obj, const Coord3D *pos, Int layer, const char *file, Int line);
+	__forceinline void callUpdateGoal(Object *obj, const Coord3D *pos, Int layer, const char *file, Int line)
+	{
+		extern void d_003e9720();
+		typedef void (Pathfinder::*Fn)(Object *, const Coord3D *, Int, const char *, Int);
+		union { void (*fn)(); Fn method; } u = { d_003e9720 };
+		(this->*u.method)(obj, pos, layer, file, line);
+	}
 	Bool goalPosition(Object *obj, Coord3D *pos);
 };
 
@@ -248,7 +260,7 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	Object *victim = getMachineGoalObject();
 	if (!victim || (victim->m_status94 & 0x40000))
 		return STATE_FAILURE;
-	if (victim->isStealthedAndUndetected(source->getControllingPlayer()))
+	if (victim->callIsStealthedAndUndetected(source->getControllingPlayer()))
 		return STATE_FAILURE;
 	if (victim->m_privateStatus & 1)
 		return STATE_FAILURE;
@@ -346,7 +358,10 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	{
 		Coord3D pos;
 		pos.set(source->getPosition());
-		TheAI->pathfinder()->updateGoal(source, &pos, source->getLayer(),
+		extern void d_003e9720();
+		typedef void (Pathfinder::*UpdateGoalFn)(Object *, const Coord3D *, Int, const char *, Int);
+		union { void (*fn)(); UpdateGoalFn method; } ug = { d_003e9720 };
+		(TheAI->pathfinder()->*ug.method)(source, &pos, source->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1d41);
 		if (TheAI->pathfinder()->goalPosition(source, &pos))
 			((Rva0016A6D0 *)ai)->set((const Rva0016A6D0Vec *)&pos);
@@ -380,7 +395,10 @@ StateReturnType AIAttackMeleeEngageState::updateInternal()
 	{
 		Coord3D pos;
 		pos.set(source->getPosition());
-		TheAI->pathfinder()->updateGoal(source, &pos, source->getLayer(),
+		extern void d_003e9720();
+		typedef void (Pathfinder::*UpdateGoalFn)(Object *, const Coord3D *, Int, const char *, Int);
+		union { void (*fn)(); UpdateGoalFn method; } ug = { d_003e9720 };
+		(TheAI->pathfinder()->*ug.method)(source, &pos, source->getLayer(),
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1d63);
 		if (TheAI->pathfinder()->goalPosition(source, &pos))
 			((Rva0016A6D0 *)ai)->set((const Rva0016A6D0Vec *)&pos);
