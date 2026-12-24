@@ -169,8 +169,8 @@ BFME_HEADERED_DELETE_DTOR( Rva008CBAA0HeaderedDeleting, 28 )
 BFME_HEADERED_DELETE_DTOR( Rva008CBB50HeaderedDeleting, 32 )
 BFME_HEADERED_DELETE_DTOR( Rva008CBD70HeaderedDeleting, 20 )
 // The complete destructor 0x008D56E0 is matched strong in
-// WWLib/Rva008D5780HeaderedDeletingDtor.cpp; this view keeps only the scalar
-// deleting destructor, so its destructor is an inline COMDAT helper copy.
+// WWLib/Rva008D5780HeaderedDeletingDtor.cpp; this view keeps only the
+// declaration so the scalar deleting destructor calls it externally.
 class Rva008D5780HeaderedDeleting : public HeaderedDeleteBase
 {
 public:
@@ -178,9 +178,6 @@ public:
 
 	char m_pad[ 32 ];
 };
-inline __declspec(noinline) Rva008D5780HeaderedDeleting::~Rva008D5780HeaderedDeleting()
-{
-}
 // ?forceRva008D5780HeaderedDeletingVtable@@YAXXZ absent-from-retail
 void forceRva008D5780HeaderedDeletingVtable()
 {
