@@ -178,10 +178,22 @@ public:
 	}
 	Bool checkForPossible( const PathfindMovementProfile &profile, Int fromZone, Bool center,
 		Int cellX, Int cellY, PathfindLayerEnum layer, Coord3D *dest, Bool startingInObstacle );
-	Bool rva003DF580( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
-		Int radius, Bool centerInCell, void **blocker, Int flags );
-	Bool bfmeWrapE6E90( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
-		Int radius, Bool centerInCell );
+	__forceinline Bool rva003DF580( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
+		Int radius, Bool centerInCell, void **blocker, Int flags )
+	{
+		extern void j_00049f3f();
+		typedef Bool (Pathfinder::*Fn)( Object *, Int, Int, PathfindLayerEnum, Int, Bool, void **, Int );
+		union { void (*fn)(); Fn method; } u = { j_00049f3f };
+		return (this->*u.method)( obj, cellX, cellY, layer, radius, centerInCell, blocker, flags );
+	}
+	__forceinline Bool bfmeWrapE6E90( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
+		Int radius, Bool centerInCell )
+	{
+		extern void j_000362f0();
+		typedef Bool (Pathfinder::*Fn)( Object *, Int, Int, PathfindLayerEnum, Int, Bool );
+		union { void (*fn)(); Fn method; } u = { j_000362f0 };
+		return (this->*u.method)( obj, cellX, cellY, layer, radius, centerInCell );
+	}
 	Bool bfmeWrapE6E90Inline( Object *obj, Int cellX, Int cellY, PathfindLayerEnum layer,
 		Int radius, Bool centerInCell );
 
