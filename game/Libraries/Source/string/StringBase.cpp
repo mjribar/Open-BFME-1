@@ -63,7 +63,37 @@ struct Rva0005DC70Flags
 {
     bool noCase;
 };
-int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a, int aLen, const wchar_t *b, int bLen, Rva0005DC70Flags flags);
+// Retail 0x0005DC70 (77 B): lexicographic compare of two wide-char runs by length.
+// Emitted as a pick-any retail COMDAT matching Rva0005DC70CompareWideLengths.cpp.
+inline __declspec(noinline) int __cdecl Rva0005DC70CompareWideLengths(
+    const wchar_t *s1, int len1, const wchar_t *s2, int len2, Rva0005DC70Flags flags)
+{
+    (void)flags;
+    int minLen = len1;
+    if (minLen >= len2)
+        minLen = len2;
+
+    int diff = 0;
+    const wchar_t *q = s2;
+    const wchar_t *p = s1;
+    if (minLen > 0)
+    {
+        do
+        {
+            if (*p != *q)
+            {
+                diff = (int)(unsigned int)*p - (int)(unsigned int)*q;
+                if (diff != 0)
+                    return diff;
+                break;
+            }
+            ++p;
+            ++q;
+            --minLen;
+        } while (minLen > 0);
+    }
+    return len1 - len2;
+}
 
 
 // Per-character-type buffer lock. Retail guards each instantiation's shared
@@ -861,10 +891,11 @@ bool operator!=(const StringBase<char> &left, const char *right)
     return left.compare(right) != 0;
 }
 
-bool operator==(const StringBase<char> &left, const char *right)
+inline __declspec(noinline) bool operator==(const StringBase<char> &left, const char *right)
 {
     return left.compare(right) == 0;
 }
+static bool (*volatile s_stringBaseEqCstrAnchor)(const StringBase<char> &, const char *) = &operator==;
 
 bool operator==(const StringBase<char> &left, const StringBase<char> &right)
 {

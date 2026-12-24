@@ -32,6 +32,8 @@ struct Rva0005DC70Flags
 	bool noCase;
 };
 
+namespace
+{
 inline int Rva0005DC70CompareWideLengths(const unsigned short *s1, int len1,
 	const unsigned short *s2, int len2, Rva0005DC70Flags flags)
 {
@@ -55,6 +57,7 @@ inline int Rva0005DC70CompareWideLengths(const unsigned short *s1, int len1,
 		--minLen;
 	}
 	return len1 - len2;
+}
 }
 
 class UnicodeString

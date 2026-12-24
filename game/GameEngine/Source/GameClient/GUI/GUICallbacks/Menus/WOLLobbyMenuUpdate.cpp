@@ -591,7 +591,7 @@ inline __declspec(noinline) int StringBase<char>::compare(const char *str) const
   int result = memcmp(data, str, len < strLen ? len : strLen);
   return result == 0 ? len - strLen : result;
 }
-__declspec(noinline) bool operator==(const StringBase<char> &a, const char *b) {
+inline __declspec(noinline) bool operator==(const StringBase<char> &a, const char *b) {
   return a.compare(b) == 0;
 }
 inline bool rva004FD9B0AsciiEquals(const AsciiString &a, const char *b) {
