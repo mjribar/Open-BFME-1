@@ -261,7 +261,8 @@ extern GameWindowManager *TheWindowManager;
 extern IMEManagerInterface *TheIMEManager;
 extern LookAtTranslator *TheLookAtTranslator;
 
-extern void GadgetTextEntrySetCursorPosition(GameWindow *window, UnsignedInt position);
+extern void __cdecl Rva004BE210(GameWindow *window, UnsignedInt position);
+#define GadgetTextEntrySetCursorPosition Rva004BE210
 extern Bool GadgetTextEntryInsertCharacter(GameWindow *window, UnsignedInt character);
 // The ledger row returns void; the callee and both callers here use AL.
 extern void GadgetTextEntryUpdateComposition(GameWindow *window);

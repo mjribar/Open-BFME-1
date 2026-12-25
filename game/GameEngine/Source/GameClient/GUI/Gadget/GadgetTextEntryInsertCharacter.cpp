@@ -126,11 +126,10 @@ extern const unsigned short BFMEEmptyUnicodeString;
 extern bool __cdecl GadgetTextEntryValidateCharacter(
 WideChar character, signed char flags);
 extern void __cdecl GadgetTextEntryUpdateComposition(GameWindow *window);
-// Retail calls the 5-byte ILT thunk at 0x000148A8 (ledger row ?j_000148a8@@YAXXZ,
-// jmp to the cursor helper FUN_008be210), so the call names that row's symbol.
-extern void j_000148a8(void);
-#define GadgetTextEntrySetCursorPosition \
-	(reinterpret_cast<void (__cdecl *)(GameWindow *, UnsignedInt)>(j_000148a8))
+// Retail calls ILT 0x000148A8 -> 0x004BE210 (matched in
+// GadgetTextEntryRva004BE210.cpp as Rva004BE210).
+extern void __cdecl Rva004BE210(GameWindow *window, UnsignedInt position);
+#define GadgetTextEntrySetCursorPosition Rva004BE210
 
 typedef bool (__cdecl *BfmeCharacterValidator)(
 	WideChar character, UnsignedInt flags);
