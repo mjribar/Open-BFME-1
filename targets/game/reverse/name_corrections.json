@@ -10847,7 +10847,7 @@
   "before_sha256": "f7e5d09f1cbf930ac788454f477de0f8a34230a240809a07b39ad4de302464bb",
   "after_sha256": "d2b55bf8e53365558121bbc7b5b9e7ba359746f86886b4d7d44fffbbd6e4b1ec",
   "evidence": "targets/game/reverse/identity_evidence/00905140-gen-handle.md",
-  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank’s RefCountPtr<TextureClass> return."
+  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank\u2019s RefCountPtr<TextureClass> return."
  },
  {
   "old_path": "targets/game/reverse/attempts/0x00410f90.cpp",
@@ -24460,5 +24460,15 @@
   "after_sha256": "447929dbc97f015cbbd46263e04b1dd3a4d6b926657a3b67b51688204c5d0ae3",
   "evidence": "targets/game/reverse/identity_evidence/006d3480-height-map-draw.md",
   "reason": "The draft used apply as a placeholder method on address-named classes. 0x006D2480 has a recorded address name and the other bodies have no known name."
+ },
+ {
+  "old_path": "targets/game/reverse/attempts/0x004be210.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/Gadget/GadgetTextEntryRva004BE210.cpp",
+  "old_name": "GadgetTextEntrySetCursorPosition",
+  "new_name": "Rva004BE210",
+  "before_sha256": "150557ec09bbc9fccb43651ad0edfad9c15a4611eb4492531bf8e2bd0308395f",
+  "after_sha256": "e192938d5dc301dc3260e73d8f2caae0ade23dc8d988dfb18fae86c45cc79c75",
+  "evidence": "targets/game/reverse/identity_evidence/004be210-text-entry-cursor-helper.md",
+  "reason": "GadgetTextEntrySetCursorPosition is ILT-contradicted (p_false=1.96e-04) and no original symbol name is proven for this BFME-added text-entry scroll helper; replaced with honest address-derived name Rva004BE210."
  }
 ]
